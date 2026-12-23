@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.0.0
+// @version      1.0.1
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -33,7 +33,9 @@
     });
   }
   btn.onclick = () => {
+    btn.textContent = "同步中...";
     GM_cookie.list({ domain: ".jd.com" }, async (cookies, error) => {
+      btn.textContent = "同步网页CK";
       if (error) { alert("读 Cookie 失败：" + error); return; }
       const map = {};
       (cookies || []).forEach((c) => { map[c.name] = c.value; });
