@@ -95,3 +95,13 @@ QX 没有模块设置界面，配置写在 BoxJS（或 $prefs）里，键名：
 导入后开启重写和 MitM，安装并信任 CA 证书，打开京东 App 测试。
 
 注：TG / PushPlus 推送通知只在 FlClash 上发送；iOS 客户端（小火箭 / Surge / Loon / Quantumult X）不推送，只保留本地通知，通知配置可不填。
+
+## 按客户端选版本
+
+- FlClash（带 TG / PushPlus 推送通知）：用上面的四个 .sgmodule 订阅地址。
+- iOS 小火箭 / Surge / Loon（无推送，只有本地通知，设置里只有面板三项）：
+  - 京东CK上传呆呆面板（iOS版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_ios.sgmodule`
+  - 京东CK上传青龙面板（iOS版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_ios.sgmodule`
+- Quantumult X（无推送，只有本地通知，面板配置写 BoxJS）：
+  - 京东CK上传呆呆面板（Quantumult X版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_qx.conf`
+  - 京东CK上传青龙面板（Quantumult X版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_qx.conf`
