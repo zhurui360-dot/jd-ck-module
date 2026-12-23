@@ -1,0 +1,70 @@
+# 京东 CK 上传模块（FlClash）
+
+打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到呆呆面板或青龙面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。
+
+功能：
+
+- 同账号只保留一条，自动去重清理
+- 更新后自动启用，禁用状态也会恢复启用
+- CK 没变化不重复上传
+- 通知标题为「成功 账号」/「重复 账号」/「失败 账号」
+
+## 订阅地址（FlClash 模块导入）
+
+呆呆面板：
+
+- 京东CK上传呆呆面板（TG版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_tg.sgmodule`
+- 京东CK上传呆呆面板（PushPlus版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_pushplus.sgmodule`
+
+青龙面板：
+
+- 京东CK上传青龙面板（TG版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_tg.sgmodule`
+- 京东CK上传青龙面板（PushPlus版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_pushplus.sgmodule`
+
+四个版本选一个导入即可，不要同时启用多个。
+
+## 使用说明
+
+1. FlClash 更新到带 MITM 功能的版本（v0.9.6+）。
+2. 工具 → MITM → 证书：生成 CA 证书并安装；安卓需 root 把 CA 移入系统证书存储（Magisk 证书模块），京东 App 才会信任。
+3. MITM 主机名只填 `api.m.jd.com`；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
+4. 工具 → MITM → 模块：粘贴上面的订阅地址导入，启用模块，出口选 DIRECT。
+5. 打开模块设置填写（只保存在手机本地，不要把密钥发给任何人）：
+
+   呆呆面板版：
+
+   | 设置项 | 说明 |
+   |---|---|
+   | panel_url | 呆呆面板地址，如 http://1.2.3.4:5700 |
+   | app_key | 呆呆 Open API 应用的 app_key（勾选 envs 权限） |
+   | app_secret | 呆呆 Open API 应用的 app_secret |
+
+   青龙面板版：
+
+   | 设置项 | 说明 |
+   |---|---|
+   | ql_url | 青龙面板地址，如 http://1.2.3.4:5700 |
+   | client_id | 青龙应用的 client_id（系统设置 → 应用设置，勾选 envs 权限） |
+   | client_secret | 青龙应用的 client_secret |
+
+   通知（二选一版本对应填写）：
+
+   | 设置项 | 说明 |
+   |---|---|
+   | tg_token | Telegram Bot Token（@BotFather 创建） |
+   | tg_chat | Telegram chat_id，先给机器人发一条消息再获取 |
+   | pushplus_token | PushPlus token |
+   | pushplus_channel | PushPlus 渠道，默认 qq（QQ 机器人），也可填 wechat 等 |
+
+6. 开启 FlClash 连接和 MITM，打开京东 App「我的」页面，收到「成功 账号」通知即上传完成，去面板确认 `JD_COOKIE` 更新时间。
+7. 以后脚本更新：在 FlClash 模块详情里点更新即可，设置不会丢失。
+
+## 说明
+
+- 密钥只填在手机模块设置里，仓库脚本不含任何密钥。
+- PushPlus 的 QQ 机器人渠道只显示通知标题，点详情看正文，所以标题已带成功/重复/失败和账号。
+- CK 重复时也会发「重复 账号」通知，频繁打开京东会刷屏，属正常现象。
