@@ -114,7 +114,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 - 京东CK·青龙·iOSWebhook
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_qinglong_ios_webhook.sgmodule`
 
-模块设置填：`ql_url`、`client_id`、`client_secret`。
+模块设置填：`ql_url`、`client_id`、`client_secret`，通知版再填对应通知项。
 
 ## 青龙面板 · Quantumult X
 
@@ -127,7 +127,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 - 京东CK·青龙·Webhook（QX）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_webhook_qx.conf`
 
-BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`。
+BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
 
 ---
 
