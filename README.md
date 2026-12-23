@@ -214,6 +214,6 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 - 脚本直链：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/wskey/wskey_convert.py`
 - 青龙订阅：`ql repo https://github.com/zhurui360-dot/jd-ck-module.git "wskey"`
-- 呆呆订阅仓库：`https://github.com/zhurui360-dot/jd-ck-module`注意转换出来只有 pt_key/pt_pin，没有全参数，JDOOOK 不能用；且会覆盖同账号 JD_COOKIE，全参数账号不要同时开转换任务。
+- 呆呆订阅仓库：`https://github.com/zhurui360-dot/jd-ck-module`注意转换出来只有 pt_key/pt_pin，没有全参数，JDOOOK 不能用；且会写入 WEBJD_COOKIE，不覆盖全参数 JD_COOKIE，全参数账号不要同时开转换任务。
 
 完整教程见 [wskey/README.md](wskey/README.md)：抓取同步、订阅地址、环境变量、定时任务和注意事项。
