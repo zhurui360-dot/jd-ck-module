@@ -28,7 +28,6 @@ if (typeof $argument !== "undefined" && $argument) {
 // v3：换上带面板侧去重的版本后，旧的去重记录不能挡住第一次清理，
 // 所以换一个记录键，第一次抓取必定真正上传并清理面板里的重复条目。
 
-  if (pv("jd_webhook_url")) WEBHOOK_URL = pv("jd_webhook_url");
 if (typeof $prefs !== "undefined") {
   const pv = (k) => { try { return ($prefs.valueForKey(k) || "").trim(); } catch (e) { return ""; } };
   if (pv("jd_panel_url")) PANEL_URL = pv("jd_panel_url");
