@@ -1,0 +1,10 @@
+#!name=京东CK上传青龙面板（iOS版）
+#!desc=Capture JD full parameters from api.m.jd.com, upload to Qinglong panel. For Shadowrocket/Surge/Loon, local notification only.
+#!arguments=ql_url:,client_id:,client_secret:
+#!arguments-desc=Fill Qinglong ql_url/client_id/client_secret. Stored only on this device.
+
+[Script]
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_ck_to_qinglong_ios.js, argument=ql_url={{{ql_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}
+
+[MITM]
+hostname = %APPEND% api.m.jd.com

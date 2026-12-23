@@ -1,0 +1,10 @@
+#!name=京东CK上传呆呆面板（iOS版）
+#!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel. For Shadowrocket/Surge/Loon, local notification only.
+#!arguments=panel_url:,app_key:,app_secret:
+#!arguments-desc=Fill Daidai panel_url/app_key/app_secret. Stored only on this device.
+
+[Script]
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios.js, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}
+
+[MITM]
+hostname = %APPEND% api.m.jd.com
