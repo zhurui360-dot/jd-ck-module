@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# cron: 0 9 * * *
+# name: WSKEY转换
 # WSKEY -> JD_COOKIE 转换（网页 CK，只有 pt_key/pt_pin）
 # 环境变量：
 #   JD_WSCK        pin=账号;wskey=xxx; 多账号用 & 或换行分隔（必填）
