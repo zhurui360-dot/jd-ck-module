@@ -58,6 +58,11 @@ const IS_IOS_CLIENT = (typeof $task !== "undefined") ||
 let CURRENT_PIN = "";
 function notify(title, body, push) {
   console.log("[JD] " + title + " " + body);
+  if (typeof $notification !== "undefined" && $notification.post) {
+    $notification.post(title, "", body);
+  } else if (typeof $notify !== "undefined") {
+    $notify(title, "", body);
+  }
 }
 
 function httpPost(url, headers, body) {
