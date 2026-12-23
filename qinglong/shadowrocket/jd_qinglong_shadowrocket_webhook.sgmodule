@@ -2,7 +2,7 @@
 #!desc=导入后编辑本模块，把 argument 里的面板和通知信息改成你自己的。
 
 [Script]
-jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_ck_to_qinglong_shadowrocket_webhook.js, argument=panel_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx&webhook_url=https://你的webhook地址
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_ck_to_qinglong_shadowrocket_webhook.js, argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx&webhook_url=https://你的webhook地址
 
 [MITM]
 hostname = %APPEND% api.m.jd.com

@@ -19,6 +19,7 @@ if (typeof $argument !== "undefined" && $argument) {
     if (!m) return "";
     try { return decodeURIComponent(m[1]).trim(); } catch (e) { return m[1].trim(); }
   };
+  if (pick("panel_url")) PANEL_URL = pick("panel_url");
   if (pick("ql_url")) PANEL_URL = pick("ql_url");
   if (pick("client_id")) APP_KEY = pick("client_id");
   if (pick("client_secret")) APP_SECRET = pick("client_secret");
