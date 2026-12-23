@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # cron: 0 9 * * *
 # name: WSKEY转换
-# WSKEY -> JD_COOKIE 转换（网页 CK，只有 pt_key/pt_pin）
+# WSKEY -> JD_COOKIE 转换（手机端 pt_key/pt_pin）
 # 环境变量：
 #   JD_WSCK        pin=账号;wskey=xxx; 多账号用 & 或换行分隔（必填）
 #   WSKEY_SIGN_URL 京东签名服务地址，GET 返回含 sign/st/uuid 等参数的 JSON（必填）
