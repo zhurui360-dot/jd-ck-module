@@ -1,4 +1,4 @@
-#!name=京东CK上传青龙面板（iOS版）
+#!name=京东CK·青龙·iOS
 #!desc=Capture JD full parameters from api.m.jd.com, upload to Qinglong panel. For Shadowrocket/Surge/Loon, local notification only.
 #!arguments=ql_url:,client_id:,client_secret:
 #!arguments-desc=Fill Qinglong ql_url/client_id/client_secret. Stored only on this device.

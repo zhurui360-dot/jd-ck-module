@@ -1,4 +1,4 @@
-#!name=京东CK上传青龙面板（小火箭版）
+#!name=京东CK·青龙·小火箭
 #!desc=导入后编辑本模块，把 argument 里的 ql_url/client_id/client_secret 改成你自己的青龙面板信息。
 
 [Script]

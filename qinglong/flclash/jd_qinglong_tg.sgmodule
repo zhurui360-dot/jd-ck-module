@@ -1,4 +1,4 @@
-#!name=京东CK上传青龙面板（TG版）
+#!name=京东CK·青龙·TG
 #!desc=Capture JD full parameters from api.m.jd.com, upload to Qinglong panel, notify via Telegram.
 #!arguments=ql_url:,client_id:,client_secret:,tg_token:,tg_chat:
 #!arguments-desc=Fill Qinglong ql_url/client_id/client_secret and Telegram tg_token/tg_chat. Stored only on this device.

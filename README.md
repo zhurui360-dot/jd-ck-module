@@ -21,20 +21,20 @@
 
 ## 呆呆面板 · FlClash（带推送通知）
 
-- 京东CK上传呆呆面板（TG版）
+- 京东CK·呆呆·TG
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_tg.sgmodule`
-- 京东CK上传呆呆面板（PushPlus版）
+- 京东CK·呆呆·PushPlus
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_pushplus.sgmodule`
-- 京东CK上传呆呆面板（Webhook版）
+- 京东CK·呆呆·Webhook
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_webhook.sgmodule`
 
 模块设置填：`panel_url`、`app_key`、`app_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
 
 ## 呆呆面板 · 小火箭 Shadowrocket
 
-- 京东CK上传呆呆面板（小火箭版）
+- 京东CK·呆呆·小火箭
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket.sgmodule`
-- 京东CK上传呆呆面板（小火箭TG版）
+- 京东CK·呆呆·小火箭TG
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_tg.sgmodule`
 - 单脚本模式配置片段
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_config.txt`
@@ -43,14 +43,14 @@
 
 ## 呆呆面板 · Surge / Loon
 
-- 京东CK上传呆呆面板（iOS版）
+- 京东CK·呆呆·iOS
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_daidai_ios.sgmodule`
 
 模块设置填：`panel_url`、`app_key`、`app_secret`。
 
 ## 呆呆面板 · Quantumult X
 
-- 京东CK上传呆呆面板（Quantumult X版）
+- 京东CK·呆呆·QX
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_qx.conf`
 
 BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`。
@@ -63,20 +63,20 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`。
 
 ## 青龙面板 · FlClash（带推送通知）
 
-- 京东CK上传青龙面板（TG版）
+- 京东CK·青龙·TG
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_tg.sgmodule`
-- 京东CK上传青龙面板（PushPlus版）
+- 京东CK·青龙·PushPlus
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_pushplus.sgmodule`
-- 京东CK上传青龙面板（Webhook版）
+- 京东CK·青龙·Webhook
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_webhook.sgmodule`
 
 模块设置填：`ql_url`、`client_id`、`client_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
 
 ## 青龙面板 · 小火箭 Shadowrocket
 
-- 京东CK上传青龙面板（小火箭版）
+- 京东CK·青龙·小火箭
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket.sgmodule`
-- 京东CK上传青龙面板（小火箭TG版）
+- 京东CK·青龙·小火箭TG
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_tg.sgmodule`
 - 单脚本模式配置片段
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_config.txt`
@@ -85,14 +85,14 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`。
 
 ## 青龙面板 · Surge / Loon
 
-- 京东CK上传青龙面板（iOS版）
+- 京东CK·青龙·iOS
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_qinglong_ios.sgmodule`
 
 模块设置填：`ql_url`、`client_id`、`client_secret`。
 
 ## 青龙面板 · Quantumult X
 
-- 京东CK上传青龙面板（Quantumult X版）
+- 京东CK·青龙·QX
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_qx.conf`
 
 BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`。

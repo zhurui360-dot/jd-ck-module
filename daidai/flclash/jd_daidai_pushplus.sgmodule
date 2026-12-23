@@ -1,4 +1,4 @@
-#!name=京东CK上传呆呆面板（PushPlus版）
+#!name=京东CK·呆呆·PushPlus
 #!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel, notify via PushPlus.
 #!arguments=panel_url:,app_key:,app_secret:,pushplus_token:,pushplus_channel:qq
 #!arguments-desc=Fill Daidai panel_url/app_key/app_secret and pushplus_token. pushplus_channel: choose your channel - qq / wechat / clawbot / cp / mail / sms / webhook. Default qq. Stored only on this device.

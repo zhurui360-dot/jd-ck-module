@@ -1,4 +1,4 @@
-#!name=京东CK上传呆呆面板（Webhook版）
+#!name=京东CK·呆呆·Webhook
 #!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel, notify via Webhook.
 #!arguments=panel_url:,app_key:,app_secret:,webhook_url:
 #!arguments-desc=Fill Daidai panel_url/app_key/app_secret and webhook_url. Webhook receives POST JSON {title, content, text}. Stored only on this device.

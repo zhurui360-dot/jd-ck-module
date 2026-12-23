@@ -1,4 +1,4 @@
-#!name=京东CK上传呆呆面板（小火箭版）
+#!name=京东CK·呆呆·小火箭
 #!desc=导入后编辑本模块，把 argument 里的 panel_url/app_key/app_secret 改成你自己的呆呆面板信息。
 
 [Script]
