@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cron: 0 9 * * *
+# cron: 0 */2 * * *
 # name: WSKEY转换
 # WSKEY -> JD_COOKIE 转换（手机端 pt_key/pt_pin）
 # 环境变量：

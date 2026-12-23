@@ -222,4 +222,4 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 三条线分开：全参数 JD_COOKIE 和 WSKEY 转换都是手机端登录态（转换只有 pt_key/pt_pin、没有全参数）；WEBJD_COOKIE 是 www.jd.com 网页登录的 thor Cookie，只给网页签到中心用，WSKEY 不能转换成 thor，只能网页登录后由模块抓取同步。
 
-呆呆订阅时白名单填 `wskey_convert`，只给转换脚本建定时任务（脚本头部已声明 cron 每天 9 点），其他抓取脚本不用建任务。
+呆呆订阅时白名单填 `wskey_convert`，只给转换脚本建定时任务（脚本头部已声明 cron 每 2 小时一次），其他抓取脚本不用建任务。

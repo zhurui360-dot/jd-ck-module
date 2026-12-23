@@ -51,7 +51,7 @@ https://github.com/zhurui360-dot/jd-ck-module
 
 ## 四、建定时任务
 
-每天运行一次即可，例如 cron `0 9 * * *`，命令按面板订阅后的脚本路径填写。转换成功后同账号 `JD_COOKIE` 会更新为 pt_key 形式 CK 并自动启用，日志打印「✅ 账号 转换成功」。
+每 2 小时运行一次，cron `0 */2 * * *`，命令按面板订阅后的脚本路径填写。转换成功后同账号 `JD_COOKIE` 会更新为 pt_key 形式 CK 并自动启用，日志打印「✅ 账号 转换成功」。
 
 ## 五、注意事项
 
@@ -61,4 +61,4 @@ https://github.com/zhurui360-dot/jd-ck-module
 
 三条线分开：全参数 JD_COOKIE 和 WSKEY 转换都是手机端登录态（转换只有 pt_key/pt_pin、没有全参数）；WEBJD_COOKIE 是 www.jd.com 网页登录的 thor Cookie，只给网页签到中心用，WSKEY 不能转换成 thor，只能网页登录后由模块抓取同步。
 
-呆呆订阅时白名单填 `wskey_convert`，只给转换脚本建定时任务（脚本头部已声明 cron 每天 9 点），其他抓取脚本不用建任务。
+呆呆订阅时白名单填 `wskey_convert`，只给转换脚本建定时任务（脚本头部已声明 cron 每 2 小时一次），其他抓取脚本不用建任务。
