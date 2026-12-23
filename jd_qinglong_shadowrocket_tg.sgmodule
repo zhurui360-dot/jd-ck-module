@@ -1,8 +1,0 @@
-#!name=京东CK上传青龙面板（小火箭TG版）
-#!desc=导入后编辑本模块，把 argument 里的 ql_url/client_id/client_secret/tg_token/tg_chat 改成你自己的。
-
-[Script]
-jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_ck_to_qinglong_shadowrocket_tg.js, argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx&tg_token=xxx&tg_chat=xxx
-
-[MITM]
-hostname = %APPEND% api.m.jd.com
