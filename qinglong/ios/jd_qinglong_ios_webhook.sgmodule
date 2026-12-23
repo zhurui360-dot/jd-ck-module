@@ -1,0 +1,10 @@
+#!name=京东CK·青龙·iOSWebhook
+#!desc=Capture JD full parameters from api.m.jd.com, upload to 青龙 panel, notify via Webhook. For Surge/Loon.
+#!arguments=panel_url:,client_id:,client_secret:webhook_url:
+#!arguments-desc=Fill Qinglong panel_url/client_id/client_secret and webhook_url (write & in the URL as %26). Stored only on this device.
+
+[Script]
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_ck_to_qinglong_ios_webhook.js, argument=panel_url={{{panel_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}&webhook_url={{{webhook_url}}}
+
+[MITM]
+hostname = %APPEND% api.m.jd.com

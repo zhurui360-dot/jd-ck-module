@@ -74,7 +74,7 @@ function localNotify(title, body) {
   }
 }
 function notify(title, body, push) {
-  if (push !== false && !IS_IOS_CLIENT && PUSHPLUS_TOKEN) {
+  if (push !== false && PUSHPLUS_TOKEN) {
     PUSH_PENDING.push(httpPost(
       "https://www.pushplus.plus/send",
       { "Content-Type": "application/json" },

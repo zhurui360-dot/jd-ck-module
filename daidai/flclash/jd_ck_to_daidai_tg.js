@@ -74,7 +74,7 @@ function localNotify(title, body) {
   }
 }
 function notify(title, body, push) {
-  if (push !== false && !IS_IOS_CLIENT && TG_TOKEN && TG_CHAT) {
+  if (push !== false && TG_TOKEN && TG_CHAT) {
     PUSH_PENDING.push(httpPost(
       "https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage",
       { "Content-Type": "application/json" },

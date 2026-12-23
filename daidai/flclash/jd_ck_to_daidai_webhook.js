@@ -70,7 +70,7 @@ function localNotify(title, body) {
   }
 }
 function notify(title, body, push) {
-  if (push !== false && !IS_IOS_CLIENT && WEBHOOK_URL) {
+  if (push !== false && WEBHOOK_URL) {
     PUSH_PENDING.push(httpPost(
       WEBHOOK_URL,
       { "Content-Type": "application/json" },

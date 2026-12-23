@@ -30,6 +30,7 @@ if (typeof $argument !== "undefined" && $argument) {
 // v3：换上带面板侧去重的版本后，旧的去重记录不能挡住第一次清理，
 // 所以换一个记录键，第一次抓取必定真正上传并清理面板里的重复条目。
 
+// Quantumult X: 配置可写在 BoxJS / $prefs 里，键名 jd_panel_url / jd_ql_url / jd_app_key / jd_app_secret / jd_client_id / jd_client_secret / jd_tg_token / jd_tg_chat / jd_pushplus_token / jd_pushplus_channel
 if (typeof $prefs !== "undefined") {
   const pv = (k) => { try { return ($prefs.valueForKey(k) || "").trim(); } catch (e) { return ""; } };
   if (pv("jd_panel_url")) PANEL_URL = pv("jd_panel_url");
@@ -38,6 +39,10 @@ if (typeof $prefs !== "undefined") {
   if (pv("jd_client_id")) APP_KEY = pv("jd_client_id");
   if (pv("jd_app_secret")) APP_SECRET = pv("jd_app_secret");
   if (pv("jd_client_secret")) APP_SECRET = pv("jd_client_secret");
+  if (typeof TG_TOKEN !== "undefined" && pv("jd_tg_token")) TG_TOKEN = pv("jd_tg_token");
+  if (typeof TG_CHAT !== "undefined" && pv("jd_tg_chat")) TG_CHAT = pv("jd_tg_chat");
+  if (typeof PUSHPLUS_TOKEN !== "undefined" && pv("jd_pushplus_token")) PUSHPLUS_TOKEN = pv("jd_pushplus_token");
+  if (typeof PUSHPLUS_CHANNEL !== "undefined" && pv("jd_pushplus_channel")) PUSHPLUS_CHANNEL = pv("jd_pushplus_channel");
 }
 
 const STORE_KEY = "jd_full_last_upload_v3";
@@ -60,20 +65,31 @@ const PUSH_PENDING = [];
 const IS_IOS_CLIENT = (typeof $task !== "undefined") ||
   (typeof $environment !== "undefined" && $environment && /iOS|macOS|tvOS/i.test($environment.system || ""));
 let CURRENT_PIN = "";
-function notify(title, body, push) {
+function localNotify(title, body) {
   console.log("[JD] " + title + " " + body);
-  if (push !== false && TG_TOKEN && TG_CHAT) {
-    PUSH_PENDING.push(httpPost(
-      "https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage",
-      { "Content-Type": "application/json" },
-      JSON.stringify({ chat_id: TG_CHAT, text: title + "\n" + body })
-    ).catch(() => {}));
-  }
   if (typeof $notification !== "undefined" && $notification.post) {
     $notification.post(title, "", body);
   } else if (typeof $notify !== "undefined") {
     $notify(title, "", body);
   }
+}
+function notify(title, body, push) {
+  if (push !== false && TG_TOKEN && TG_CHAT) {
+    PUSH_PENDING.push(httpPost(
+      "https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage",
+      { "Content-Type": "application/json" },
+      JSON.stringify({ chat_id: TG_CHAT, text: title + "\n" + body })
+    ).then((resp) => {
+      let parsed = null;
+      try { parsed = JSON.parse(resp.body); } catch (e) {}
+      if (!parsed || !parsed.ok) {
+        localNotify("TG 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
+      }
+    }).catch((e) => {
+      localNotify("TG 推送失败", String(e && e.message ? e.message : e));
+    }));
+  }
+  localNotify(title, body);
 }
 
 function httpPost(url, headers, body) {
