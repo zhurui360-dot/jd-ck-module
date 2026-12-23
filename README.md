@@ -11,7 +11,7 @@
 
 按你用的客户端选一个版本导入，不要同时启用多个。
 
-> 通知说明：只有 FlClash 版做 TG / PushPlus 推送通知；iOS 小火箭 / Surge / Loon / Quantumult X 版不做推送通知，只有手机本地通知，导入时不用填任何通知配置。
+> 通知说明：只有 FlClash 版带 TG / PushPlus 推送通知。
 
 ## FlClash（带 TG / PushPlus 推送通知）
 
@@ -36,7 +36,7 @@
 6. 开启 FlClash 连接和 MITM，打开京东 App「我的」页面，收到「京东参数获取成功，已上传」通知即完成，去面板确认 `JD_COOKIE` 更新时间。
 7. 以后脚本更新：在 FlClash 模块详情里点更新即可，设置不会丢失。
 
-## iOS 小火箭 / Surge / Loon（不做推送通知，只有本地通知）
+## iOS 小火箭 / Surge / Loon
 
 订阅地址：
 
@@ -45,9 +45,9 @@
 - 京东CK上传青龙面板（iOS版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_ios.sgmodule`
 
-使用说明：导入订阅地址 → 模块设置里填面板三项（无通知配置）→ 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
+使用说明：导入订阅地址 → 模块设置里填面板三项→ 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
 
-## Quantumult X（不做推送通知，只有本地通知）
+## Quantumult X
 
 订阅地址：
 
@@ -76,7 +76,7 @@
 | client_id / jd_client_id | 青龙应用的 client_id（系统设置 → 应用设置，勾选 envs 权限） |
 | client_secret / jd_client_secret | 青龙应用的 client_secret |
 
-通知（仅 FlClash 版，其他客户端不做通知、不用填）：
+通知（仅 FlClash 版）：
 
 | 设置项 | 说明 |
 |---|---|
