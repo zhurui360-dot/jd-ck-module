@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.0.4
+// @version      1.1.0
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -34,6 +34,16 @@
         onload: (r) => resolve(r), onerror: reject });
     });
   }
+
+  function mergeValue(existing, cookie, pin) {
+    const parts = (existing || "").split(/&|\n/).map((x) => x.trim()).filter(Boolean)
+      .filter((x) => {
+        const m = x.match(/(?:^|;\s*)(?:pin|_pst)=([^;\s]+)/);
+        return !m || decodeURIComponent(m[1]) !== pin;
+      });
+    parts.push(cookie);
+    return parts.join("&");
+  }
   btn.onclick = () => {
     btn.textContent = "同步中...";
     GM_cookie.list({ url: "https://www.jd.com/" }, (baseCookies, baseError) => {
@@ -58,12 +68,14 @@
           const token = t.data.token;
           const auth = { "Content-Type": "application/json", Authorization: "Bearer " + token };
           const list = (JSON.parse((await req("GET", base + "/open/envs?searchValue=WEBJD_COOKIE", auth)).responseText).data || [])
-            .filter((e) => e.name === "WEBJD_COOKIE" && e.remarks === pin);
+            .filter((e) => e.name === "WEBJD_COOKIE");
+          const merged = mergeValue(list.map((e) => e.value).join("&"), cookie, pin);
           if (list.length) {
-            await req("PUT", base + "/open/envs", auth, JSON.stringify({ id: list[0].id, name: "WEBJD_COOKIE", value: cookie, remarks: pin }));
+            await req("PUT", base + "/open/envs", auth, JSON.stringify({ id: list[0].id, name: "WEBJD_COOKIE", value: merged, remarks: "多账号" }));
             await req("PUT", base + "/open/envs/enable", auth, JSON.stringify([list[0].id]));
+            if (list.length > 1) await req("DELETE", base + "/open/envs", auth, JSON.stringify(list.slice(1).map((e) => e.id)));
           } else {
-            await req("POST", base + "/open/envs", auth, JSON.stringify([{ name: "WEBJD_COOKIE", value: cookie, remarks: pin }]));
+            await req("POST", base + "/open/envs", auth, JSON.stringify([{ name: "WEBJD_COOKIE", value: merged, remarks: "多账号" }]));
           }
         } else {
           const key = cfg("app_key", "呆呆 app_key");
@@ -72,9 +84,16 @@
             { "Content-Type": "application/json" },
             JSON.stringify({ app_key: key, app_secret: secret }))).responseText);
           const token = t.data.access_token;
+          let existing = "";
+          try {
+            const envs = JSON.parse((await req("GET", base + "/api/v1/envs?search=WEBJD_COOKIE",
+              { Authorization: "Bearer " + token })).responseText);
+            const rows = (envs.data && (envs.data.list || envs.data)) || [];
+            existing = (Array.isArray(rows) ? rows : []).filter((e) => e.name === "WEBJD_COOKIE").map((e) => e.value).join("&");
+          } catch (e) {}
           await req("POST", base + "/api/v1/envs/import",
             { "Content-Type": "application/json", Authorization: "Bearer " + token },
-            JSON.stringify({ mode: "merge", envs: [{ name: "WEBJD_COOKIE", value: cookie, remarks: pin, enabled: true }] }));
+            JSON.stringify({ mode: "merge", envs: [{ name: "WEBJD_COOKIE", value: mergeValue(existing, cookie, pin), remarks: "多账号", enabled: true }] }));
         }
         alert("✅ 网页 CK 已同步：" + pin);
       } catch (e) {
