@@ -1,4 +1,4 @@
-#!name=JD Upload to Daidai
+#!name=京东CK上传呆呆面板（TG版）
 #!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel, notify via Telegram.
 #!arguments=panel_url:,app_key:,app_secret:,tg_token:,tg_chat:
 #!arguments-desc=Fill Daidai panel_url/app_key/app_secret and Telegram tg_token/tg_chat. Stored only on this device.
