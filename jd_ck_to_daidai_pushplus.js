@@ -61,6 +61,9 @@ function storeWrite(key, value) {
 }
 
 const PUSH_PENDING = [];
+// 只有 FlClash 需要 TG/PushPlus 推送通知；iOS 客户端（小火箭/Surge/Loon/QX）不推送，只保留本地通知
+const IS_IOS_CLIENT = (typeof $task !== "undefined") ||
+  (typeof $environment !== "undefined" && $environment && /iOS|macOS|tvOS/i.test($environment.system || ""));
 let CURRENT_PIN = "";
 function localNotify(title, body) {
   console.log("[JD] " + title + " " + body);
@@ -71,7 +74,7 @@ function localNotify(title, body) {
   }
 }
 function notify(title, body, push) {
-  if (push !== false && PUSHPLUS_TOKEN) {
+  if (push !== false && !IS_IOS_CLIENT && PUSHPLUS_TOKEN) {
     const channel = (PUSHPLUS_CHANNEL || "qq").trim().toLowerCase();
     PUSH_PENDING.push(httpPost(
       "https://www.pushplus.plus/send",

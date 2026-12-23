@@ -93,3 +93,5 @@ QX 没有模块设置界面，配置写在 BoxJS（或 $prefs）里，键名：
 | jd_pushplus_token、jd_pushplus_channel | PushPlus 版通知，channel 默认 qq |
 
 导入后开启重写和 MitM，安装并信任 CA 证书，打开京东 App 测试。
+
+注：TG / PushPlus 推送通知只在 FlClash 上发送；iOS 客户端（小火箭 / Surge / Loon / Quantumult X）不推送，只保留本地通知，通知配置可不填。
