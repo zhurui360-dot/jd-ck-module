@@ -203,3 +203,9 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 通知格式：成功「✅ 京东 CK 已更新」、未变化「♻️ 京东 CK 未变化」、失败「❌ 京东 CK 上传失败」，正文分行显示账号、面板、参数、去重和时间。
 
+
+## WSKEY 自动同步与转换（网页 CK）
+
+所有抓取脚本在抓到 wskey 时，会一并把 `pin=账号;wskey=xxx;` 上传到面板的 `JD_WSCK` 变量（备注为账号），通知里会多一行「🔑 WSKEY：已同步 JD_WSCK」。没抓到 wskey 时不影响 JD_COOKIE 上传，可在京东 App「我的 → 设置 → 账号与安全 → 了解更多安全级别」页面触发。
+
+面板定时转换：青龙可订阅现成 WSKEY 转换脚本（如 tianyathomas/autoscripts 的 wskey/wskey.py），每天定时运行把 JD_WSCK 换成新的网页版 JD_COOKIE。注意转换出来只有 pt_key/pt_pin，没有全参数，JDOOOK 不能用；且会覆盖同账号 JD_COOKIE，全参数账号不要同时开转换任务。

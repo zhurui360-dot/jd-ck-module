@@ -231,6 +231,7 @@ function extractAll(headers, body, url) {
     build: bodyField(body, "build"),
     clientVersion: bodyField(body, "clientVersion"),
     partner: bodyField(body, "partner"),
+    wskey: (cookie.match(/wskey=([^;\s]+)/) || [])[1] || "",
     area: bodyField(hay, "area"),
     lng: bodyField(hay, "lng") || bodyField(hay, "longitude"),
     lat: bodyField(hay, "lat") || bodyField(hay, "latitude"),
@@ -364,7 +365,7 @@ async function main() {
     if ((last.value === value || sameAccount) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
-        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
+        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + wskeyNote + "\n🕐 时间：" + nowText());
       }
       return;
     }
@@ -435,6 +436,16 @@ async function main() {
     try { handled = await panelCleanup(); } catch (e) {}
   }
 
+
+  // wskey 一并上传为 JD_WSCK，供面板定时转换网页 CK（抓到才传）
+  let wskeyNote = "";
+  if (f.wskey) {
+    try {
+      await httpPost(base + "/api/v1/envs/import", auth,
+        JSON.stringify({ mode: "merge", envs: [{ name: "JD_WSCK", value: "pin=" + pin + ";wskey=" + f.wskey + ";", remarks: remarks, enabled: true }] }));
+      wskeyNote = "\n🔑 WSKEY：已同步 JD_WSCK";
+    } catch (e) {}
+  }
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now, pushTime: now }));
   notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：呆呆面板 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + (handled ? "\n🔁 去重：已清理，只保留一条" : "\n🔁 去重：未确认，请看面板是否仍有重复") + "\n🕐 时间：" + nowText());
 }

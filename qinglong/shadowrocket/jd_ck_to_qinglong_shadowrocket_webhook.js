@@ -213,6 +213,7 @@ function extractAll(headers, body, url) {
     build: bodyField(body, "build"),
     clientVersion: bodyField(body, "clientVersion"),
     partner: bodyField(body, "partner"),
+    wskey: (cookie.match(/wskey=([^;\s]+)/) || [])[1] || "",
     area: bodyField(hay, "area"),
     lng: bodyField(hay, "lng") || bodyField(hay, "longitude"),
     lat: bodyField(hay, "lat") || bodyField(hay, "latitude"),
@@ -346,7 +347,7 @@ async function main() {
     if ((last.value === value || sameAccount) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
-        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
+        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + wskeyNote + "\n🕐 时间：" + nowText());
       }
       return;
     }
@@ -397,6 +398,23 @@ async function main() {
     } catch (e) {}
   }
 
+
+  // wskey 一并上传为 JD_WSCK，供面板定时转换网页 CK（抓到才传）
+  let wskeyNote = "";
+  if (f.wskey) {
+    try {
+      const wsVal = "pin=" + pin + ";wskey=" + f.wskey + ";";
+      const wsList = (JSON.parse((await httpReq("GET", base + "/open/envs?searchValue=JD_WSCK", auth, "")).body).data || [])
+        .filter((e) => e.name === "JD_WSCK" && canonicalPin(e.remarks || "") === pin);
+      if (wsList.length) {
+        await httpReq("PUT", base + "/open/envs", auth, JSON.stringify({ id: wsList[0].id, name: "JD_WSCK", value: wsVal, remarks: remarks }));
+        await httpReq("PUT", base + "/open/envs/enable", auth, JSON.stringify([wsList[0].id]));
+      } else {
+        await httpReq("POST", base + "/open/envs", auth, JSON.stringify([{ name: "JD_WSCK", value: wsVal, remarks: remarks }]));
+      }
+      wskeyNote = "\n🔑 WSKEY：已同步 JD_WSCK";
+    } catch (e) {}
+  }
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now }));
   notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：青龙面板 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + "\n🕐 时间：" + nowText());
 }
