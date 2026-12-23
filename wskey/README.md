@@ -58,3 +58,5 @@ https://github.com/zhurui360-dot/jd-ck-module
 - `WEBJD_COOKIE` 只给网页签到中心用，是 www.jd.com 登录后的 Cookie、里面要有 thor，账号名用 pin、没有就用 _pst，多账号用 & 或换行，不认手机端 pt_key；抓取模块访问 www.jd.com 时自动同步。WSKEY 转换出来的是 pt_key 形式，写 JD_COOKIE，会覆盖同账号全参数，跑 JDOOOK 的账号不要开转换。
 - wskey 和 CK 都是登录凭证，不要外发、不要截图露出。
 - 转换失败先看日志：签名服务不通、wskey 失效、面板变量没配齐是最常见原因。
+
+三条线分开：全参数 JD_COOKIE 和 WSKEY 转换都是手机端登录态（转换只有 pt_key/pt_pin、没有全参数）；WEBJD_COOKIE 是 www.jd.com 网页登录的 thor Cookie，只给网页签到中心用，WSKEY 不能转换成 thor，只能网页登录后由模块抓取同步。
