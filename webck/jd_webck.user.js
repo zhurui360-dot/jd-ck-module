@@ -1,0 +1,78 @@
+// ==UserScript==
+// @name         京东网页 CK 同步
+// @namespace    jd-ck-module
+// @version      1.0.0
+// @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
+// @match        https://www.jd.com/*
+// @match        https://home.jd.com/*
+// @match        https://passport.jd.com/*
+// @match        https://my.jd.com/*
+// @grant        GM_cookie
+// @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @connect      *
+// ==/UserScript==
+
+(function () {
+  "use strict";
+  const btn = document.createElement("button");
+  btn.textContent = "同步网页CK";
+  btn.style.cssText = "position:fixed;right:12px;bottom:80px;z-index:99999;padding:10px 14px;border-radius:20px;border:0;background:#e1251b;color:#fff;font-size:14px";
+  document.body.appendChild(btn);
+
+  function cfg(key, label) {
+    let v = GM_getValue(key, "");
+    if (!v) { v = prompt(label) || ""; if (v) GM_setValue(key, v.trim()); }
+    return v.trim();
+  }
+  function req(method, url, headers, data) {
+    return new Promise((resolve, reject) => {
+      GM_xmlhttpRequest({ method, url, headers, data,
+        onload: (r) => resolve(r), onerror: reject });
+    });
+  }
+  btn.onclick = () => {
+    GM_cookie.list({ domain: ".jd.com" }, async (cookies, error) => {
+      if (error) { alert("读 Cookie 失败：" + error); return; }
+      const map = {};
+      (cookies || []).forEach((c) => { map[c.name] = c.value; });
+      if (!map.thor) { alert("没找到 thor，请先登录京东网页版"); return; }
+      const pin = decodeURIComponent(map.pin || map._pst || "");
+      if (!pin) { alert("没找到 pin/_pst"); return; }
+      const cookie = (cookies || []).map((c) => c.name + "=" + c.value).join("; ");
+      const panel = cfg("panel_type", "面板类型 daidai 或 qinglong");
+      const base = cfg("panel_url", "面板地址 https://xxx").replace(/\/$/, "");
+      try {
+        if (panel === "qinglong") {
+          const id = cfg("app_key", "青龙 client_id");
+          const secret = cfg("app_secret", "青龙 client_secret");
+          const t = JSON.parse((await req("GET", base + "/open/auth/token?client_id=" + encodeURIComponent(id) + "&client_secret=" + encodeURIComponent(secret), {})).responseText);
+          const token = t.data.token;
+          const auth = { "Content-Type": "application/json", Authorization: "Bearer " + token };
+          const list = (JSON.parse((await req("GET", base + "/open/envs?searchValue=WEBJD_COOKIE", auth)).responseText).data || [])
+            .filter((e) => e.name === "WEBJD_COOKIE" && e.remarks === pin);
+          if (list.length) {
+            await req("PUT", base + "/open/envs", auth, JSON.stringify({ id: list[0].id, name: "WEBJD_COOKIE", value: cookie, remarks: pin }));
+            await req("PUT", base + "/open/envs/enable", auth, JSON.stringify([list[0].id]));
+          } else {
+            await req("POST", base + "/open/envs", auth, JSON.stringify([{ name: "WEBJD_COOKIE", value: cookie, remarks: pin }]));
+          }
+        } else {
+          const key = cfg("app_key", "呆呆 app_key");
+          const secret = cfg("app_secret", "呆呆 app_secret");
+          const t = JSON.parse((await req("POST", base + "/api/v1/open-api/token",
+            { "Content-Type": "application/json" },
+            JSON.stringify({ app_key: key, app_secret: secret }))).responseText);
+          const token = t.data.access_token;
+          await req("POST", base + "/api/v1/envs/import",
+            { "Content-Type": "application/json", Authorization: "Bearer " + token },
+            JSON.stringify({ mode: "merge", envs: [{ name: "WEBJD_COOKIE", value: cookie, remarks: pin, enabled: true }] }));
+        }
+        alert("✅ 网页 CK 已同步：" + pin);
+      } catch (e) {
+        alert("❌ 同步失败：" + e);
+      }
+    });
+  };
+})();
