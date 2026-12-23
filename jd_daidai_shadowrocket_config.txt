@@ -1,8 +1,0 @@
-# 京东CK上传呆呆面板（小火箭单脚本模式）
-# 把下面两段合并进你的小火箭配置文件，argument 里的面板信息改成你自己的
-
-[Script]
-jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_ck_to_daidai_ios.js, argument=panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx
-
-[MITM]
-hostname = %APPEND% api.m.jd.com
