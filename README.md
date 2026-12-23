@@ -202,3 +202,15 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 - CK 未变化时也会发「♻️ 京东 CK 未变化」通知，频繁打开京东会刷屏，属正常现象。
 
 通知格式：成功「✅ 京东 CK 已更新」、未变化「♻️ 京东 CK 未变化」、失败「❌ 京东 CK 上传失败」，正文分行显示账号、面板、参数、去重和时间。
+
+## 网页 CK 浏览器脚本（WEBJD_COOKIE）
+
+`WEBJD_COOKIE` 只给网页签到中心用：www.jd.com 登录后的 Cookie，里面要有 thor；账号名用 pin，没有就用 _pst；多账号用 & 或换行；不认手机端 pt_key。thor 是 HttpOnly，MITM 模块抓不到，用油猴脚本读。
+
+安装地址：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/webck/jd_webck.user.js`
+
+1. 安卓用 Kiwi Browser 或狐猴浏览器装 Tampermonkey 扩展，iPhone 用 Safari 的 Userscripts 扩展。
+2. 打开安装地址，点安装。
+3. 打开 www.jd.com 登录京东，点页面右下角「同步网页CK」按钮。
+4. 第一次依次填面板类型（daidai 或 qinglong）、面板地址、app_key/client_id、app_secret/client_secret，填完记住，密钥只存在浏览器本地。
+5. 提示「✅ 网页 CK 已同步」后，去面板确认 `WEBJD_COOKIE` 有值、备注是账号。
