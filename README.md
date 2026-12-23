@@ -204,7 +204,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 通知格式：成功「✅ 京东 CK 已更新」、未变化「♻️ 京东 CK 未变化」、失败「❌ 京东 CK 上传失败」，正文分行显示账号、面板、参数、去重和时间。
 
 
-## WSKEY 自动同步与转换（网页 CK）
+## WSKEY 自动同步与转换（手机端 pt_key）
 
 所有抓取脚本在抓到 wskey 时，会一并把 `pin=账号;wskey=xxx;` 上传到面板的 `JD_WSCK` 变量（备注为账号），通知里会多一行「🔑 WSKEY：已同步 JD_WSCK」。没抓到 wskey 时不影响 JD_COOKIE 上传，可在京东 App「我的 → 设置 → 账号与安全 → 了解更多安全级别」页面触发。
 
@@ -214,7 +214,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 - 脚本直链：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/wskey/wskey_convert.py`
 - 青龙订阅：`ql repo https://github.com/zhurui360-dot/jd-ck-module.git "wskey"`
-- 呆呆订阅仓库：`https://github.com/zhurui360-dot/jd-ck-module`注意转换出来只有 pt_key/pt_pin，没有全参数，JDOOOK 不能用；且会写入 WEBJD_COOKIE，不覆盖全参数 JD_COOKIE，全参数账号不要同时开转换任务。
+- 呆呆订阅仓库：`https://github.com/zhurui360-dot/jd-ck-module`注意转换出来只有 pt_key/pt_pin，没有全参数，JDOOOK 不能用；转换写 JD_COOKIE，会覆盖同账号全参数，跑 JDOOOK 的账号不要开转换任务。
 
 完整教程见 [wskey/README.md](wskey/README.md)：抓取同步、订阅地址、环境变量、定时任务和注意事项。
 
