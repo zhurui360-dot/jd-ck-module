@@ -58,7 +58,7 @@
    | tg_token | Telegram Bot Token（@BotFather 创建） |
    | tg_chat | Telegram chat_id，先给机器人发一条消息再获取 |
    | pushplus_token | PushPlus token |
-   | pushplus_channel | PushPlus 渠道，自己选：qq（QQ 机器人）/ wechat（微信）/ cp（企业微信）/ mail（邮箱）/ sms（短信）/ webhook，默认 qq |
+   | pushplus_channel | PushPlus 渠道，自己选：qq（QQ 机器人）/ wechat（微信公众号）/ clawbot（微信 ClawBot，需先在 PushPlus 个人中心扫码绑定并主动发一条消息激活；每推送 10 条或每 24 小时需再主动对话一次）/ cp（企业微信）/ mail（邮箱）/ sms（短信）/ webhook，默认 qq |
 
 6. 开启 FlClash 连接和 MITM，打开京东 App「我的」页面，收到「成功 账号」通知即上传完成，去面板确认 `JD_COOKIE` 更新时间。
 7. 以后脚本更新：在 FlClash 模块详情里点更新即可，设置不会丢失。
