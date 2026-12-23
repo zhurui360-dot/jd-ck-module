@@ -75,7 +75,14 @@ function notify(title, body, push) {
       WEBHOOK_URL,
       { "Content-Type": "application/json" },
       JSON.stringify({ title: title, content: body, text: title + "\n" + body })
-    ).catch(() => {}));
+    ).then((resp) => {
+      console.log("[JD] webhook status " + resp.status);
+      if (resp.status < 200 || resp.status >= 300) {
+        localNotify("Webhook 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
+      }
+    }).catch((e) => {
+      localNotify("Webhook 推送失败", String(e && e.message ? e.message : e));
+    }));
   }
   localNotify(title, body);
 }
