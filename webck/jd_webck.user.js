@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.1.1
+// @version      1.2.0
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -44,7 +44,7 @@
     parts.push(cookie);
     return parts.join("&");
   }
-  btn.onclick = () => {
+  async function sync(auto) {
     btn.textContent = "同步中...";
     GM_cookie.list({ url: "https://www.jd.com/" }, (baseCookies, baseError) => {
     GM_cookie.list({ name: "thor" }, async (thorCookies, error) => {
@@ -54,10 +54,12 @@
       if (error) { alert("读 Cookie 失败：" + error); return; }
       const map = {};
       (cookies || []).forEach((c) => { map[c.name] = c.value; });
-      if (!map.thor) { alert("没找到 thor，读到的 Cookie：" + Object.keys(map).join(",")); return; }
+      if (!map.thor) { if (!auto) alert("没找到 thor，请先登录京东网页版"); return; }
       const pin = decodeURIComponent(map.pin || map._pst || "");
-      if (!pin) { alert("没找到 pin/_pst"); return; }
+      if (!pin) { if (!auto) alert("没找到 pin/_pst"); return; }
       const cookie = (cookies || []).map((c) => c.name + "=" + c.value).join("; ");
+      if (auto && GM_getValue("last_hash_" + pin, "") === cookie.length + ":" + cookie.slice(0, 64)) { btn.textContent = "同步网页CK"; return; }
+      if (auto && !GM_getValue("panel_url", "")) { btn.textContent = "同步网页CK"; return; }
       const panel = cfg("panel_type", "面板类型 daidai 或 qinglong");
       const base = cfg("panel_url", "面板地址 https://xxx").replace(/\/$/, "");
       try {
@@ -103,11 +105,15 @@
               JSON.stringify({ mode: "merge", envs: [{ name: "WEBJD_COOKIE", value: merged, remarks: "多账号", enabled: true }] }));
           }
         }
-        alert("✅ 网页 CK 已同步：" + pin);
+        GM_setValue("last_hash_" + pin, cookie.length + ":" + cookie.slice(0, 64));
+        btn.textContent = "✅ 已同步";
+        if (!auto) alert("✅ 网页 CK 已同步：" + pin);
       } catch (e) {
         alert("❌ 同步失败：" + e);
       }
       });
     });
-  };
+  }
+  btn.onclick = () => sync(false);
+  setTimeout(() => sync(true), 1500);
 })();
