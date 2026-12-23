@@ -5,7 +5,6 @@
 
 [Script]
 jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_ck_to_qinglong_webhook.js, argument=ql_url={{{ql_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}&webhook_url={{{webhook_url}}}
-jd_web_cookie = type=http-request, pattern=^https://(www|home|passport|my)\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_ck_to_qinglong_webhook.js, argument=ql_url={{{ql_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}&webhook_url={{{webhook_url}}}
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, www.jd.com, home.jd.com, passport.jd.com, my.jd.com
+hostname = %APPEND% api.m.jd.com
