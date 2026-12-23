@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.0.2
+// @version      1.0.3
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -41,7 +41,7 @@
       if (error) { alert("读 Cookie 失败：" + error); return; }
       const map = {};
       (cookies || []).forEach((c) => { map[c.name] = c.value; });
-      if (!map.thor) { alert("没找到 thor，请先登录京东网页版"); return; }
+      if (!map.thor) { alert("没找到 thor，读到的 Cookie：" + Object.keys(map).join(",")); return; }
       const pin = decodeURIComponent(map.pin || map._pst || "");
       if (!pin) { alert("没找到 pin/_pst"); return; }
       const cookie = (cookies || []).map((c) => c.name + "=" + c.value).join("; ");
