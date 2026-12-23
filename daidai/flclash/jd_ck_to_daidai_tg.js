@@ -77,18 +77,15 @@ function localNotify(title, body) {
   }
 }
 function notify(title, body, push) {
-  const tgRelay = /\/tg\/|webhook/i.test(TG_API_URL);
-  if (push !== false && (tgRelay || (TG_TOKEN && TG_CHAT))) {
+  if (push !== false && TG_TOKEN && TG_CHAT) {
     PUSH_PENDING.push(httpPost(
-      tgRelay ? TG_API_URL : TG_API_URL + "/bot" + TG_TOKEN + "/sendMessage",
+      TG_API_URL + "/bot" + TG_TOKEN + "/sendMessage",
       { "Content-Type": "application/json" },
-      JSON.stringify(tgRelay
-        ? { title: title, content: body, text: title + "\n" + body, chat_id: TG_CHAT }
-        : { chat_id: TG_CHAT, text: title + "\n" + body })
+      JSON.stringify({ chat_id: TG_CHAT, text: title + "\n" + body })
     ).then((resp) => {
       let parsed = null;
       try { parsed = JSON.parse(resp.body); } catch (e) {}
-      if (resp.status < 200 || resp.status >= 300 || (!tgRelay && (!parsed || !parsed.ok))) {
+      if (!parsed || !parsed.ok) {
         localNotify("TG 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
       }
     }).catch((e) => {
