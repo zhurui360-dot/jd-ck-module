@@ -171,7 +171,6 @@ function extractAll(headers, body, url) {
   let hay = (body || "") + "&" + (url || "");
   try { hay = decodeURIComponent(hay); } catch (e) {}
   const cookie = headerGet(headers, "Cookie");
-  console.log("web cookie check thor=" + /(?:^|;\s*)thor=/.test(cookie) + " pin=" + /(?:^|;\s*)(pin|_pst)=/.test(cookie) + " len=" + cookie.length);
   const mKey = cookie.match(/pt_key=([^;\s]+)/);
   const mPin = cookie.match(/pt_pin=([^;\s]+)/);
   if (!mKey || !mPin || mKey[1].length < 10 || mKey[1] === "app_open") return null;
