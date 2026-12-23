@@ -1,6 +1,6 @@
 # WSKEY 网页 CK 教程
 
-把京东 WSKEY 自动同步到面板，再定时转换成网页版 WEBJD_COOKIE（只有 pt_key/pt_pin，没有全参数，JDOOOK 不能用）。
+把京东 WSKEY 自动同步到面板，再定时转换成 pt_key/pt_pin 形式的 JD_COOKIE（没有全参数，JDOOOK 不能用；这不是网页签到中心的 WEBJD_COOKIE）。
 
 ## 一、抓取 WSKEY（自动）
 
@@ -51,10 +51,10 @@ https://github.com/zhurui360-dot/jd-ck-module
 
 ## 四、建定时任务
 
-每天运行一次即可，例如 cron `0 9 * * *`，命令按面板订阅后的脚本路径填写。转换成功后同账号 `WEBJD_COOKIE` 会更新为网页版 CK 并自动启用，日志打印「✅ 账号 转换成功」。
+每天运行一次即可，例如 cron `0 9 * * *`，命令按面板订阅后的脚本路径填写。转换成功后同账号 `JD_COOKIE` 会更新为 pt_key 形式 CK 并自动启用，日志打印「✅ 账号 转换成功」。
 
 ## 五、注意事项
 
-- 转换结果写入 `WEBJD_COOKIE`，和全参数 `JD_COOKIE` 分开，不会互相覆盖，同一账号可以同时开。
+- `WEBJD_COOKIE` 只给网页签到中心用，是 www.jd.com 登录后的 Cookie、里面要有 thor，账号名用 pin、没有就用 _pst，多账号用 & 或换行，不认手机端 pt_key；抓取模块访问 www.jd.com 时自动同步。WSKEY 转换出来的是 pt_key 形式，写 JD_COOKIE，会覆盖同账号全参数，跑 JDOOOK 的账号不要开转换。
 - wskey 和 CK 都是登录凭证，不要外发、不要截图露出。
 - 转换失败先看日志：签名服务不通、wskey 失效、面板变量没配齐是最常见原因。

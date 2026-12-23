@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSKEY -> WEBJD_COOKIE 转换（网页 CK，只有 pt_key/pt_pin）
+# WSKEY -> JD_COOKIE 转换（网页 CK，只有 pt_key/pt_pin）
 # 环境变量：
 #   JD_WSCK        pin=账号;wskey=xxx; 多账号用 & 或换行分隔（必填）
 #   WSKEY_SIGN_URL 京东签名服务地址，GET 返回含 sign/st/uuid 等参数的 JSON（必填）
@@ -71,20 +71,20 @@ def write_panel(pin, cookie):
         token = json.loads(body)["data"]["access_token"]
         req("POST", base + "/api/v1/envs/import",
             {"Content-Type": "application/json", "Authorization": "Bearer " + token},
-            json.dumps({"mode": "merge", "envs": [{"name": "WEBJD_COOKIE", "value": cookie, "remarks": pin, "enabled": True}]}))
+            json.dumps({"mode": "merge", "envs": [{"name": "JD_COOKIE", "value": cookie, "remarks": pin, "enabled": True}]}))
     elif ptype == "qinglong":
         base = os.getenv("QL_URL", "http://127.0.0.1:5700").rstrip("/")
         q = urllib.parse.urlencode({"client_id": os.environ["QL_CLIENT_ID"], "client_secret": os.environ["QL_CLIENT_SECRET"]})
         _, body, _ = req("GET", base + "/open/auth/token?" + q)
         token = json.loads(body)["data"]["token"]
         auth = {"Content-Type": "application/json", "Authorization": "Bearer " + token}
-        _, body, _ = req("GET", base + "/open/envs?searchValue=WEBJD_COOKIE", auth)
-        mine = [e for e in json.loads(body).get("data", []) if e.get("name") == "WEBJD_COOKIE" and e.get("remarks") == pin]
+        _, body, _ = req("GET", base + "/open/envs?searchValue=JD_COOKIE", auth)
+        mine = [e for e in json.loads(body).get("data", []) if e.get("name") == "JD_COOKIE" and e.get("remarks") == pin]
         if mine:
-            req("PUT", base + "/open/envs", auth, json.dumps({"id": mine[0]["id"], "name": "WEBJD_COOKIE", "value": cookie, "remarks": pin}))
+            req("PUT", base + "/open/envs", auth, json.dumps({"id": mine[0]["id"], "name": "JD_COOKIE", "value": cookie, "remarks": pin}))
             req("PUT", base + "/open/envs/enable", auth, json.dumps([mine[0]["id"]]))
         else:
-            req("POST", base + "/open/envs", auth, json.dumps([{"name": "WEBJD_COOKIE", "value": cookie, "remarks": pin}]))
+            req("POST", base + "/open/envs", auth, json.dumps([{"name": "JD_COOKIE", "value": cookie, "remarks": pin}]))
 
 def main():
     sign_url = os.getenv("WSKEY_SIGN_URL", "")
@@ -99,7 +99,7 @@ def main():
         try:
             cookie = convert(pin, wskey, sign_url)
             write_panel(pin, cookie)
-            print(f"✅ {pin} 转换成功，已写入 WEBJD_COOKIE")
+            print(f"✅ {pin} 转换成功，已写入 JD_COOKIE")
         except Exception as e:
             print(f"❌ {pin} 转换失败：{e}")
         time.sleep(10)

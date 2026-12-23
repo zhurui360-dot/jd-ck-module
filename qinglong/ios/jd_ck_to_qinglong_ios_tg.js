@@ -289,9 +289,47 @@ function extractAll(headers, body, url) {
   return fields;
 }
 
+
+// www.jd.com 网页 Cookie（含 thor）-> WEBJD_COOKIE，只给网页签到中心用，不认手机端 pt_key
+async function captureWebCookie(headers, url) {
+  if (!/^https:\/\/www\.jd\.com\//.test(url || "")) return false;
+  const cookie = headerGet(headers, "Cookie");
+  if (!/(?:^|;\s*)thor=/.test(cookie)) return true;
+  const pinM = cookie.match(/(?:^|;\s*)pin=([^;\s]+)/) || cookie.match(/(?:^|;\s*)_pst=([^;\s]+)/);
+  const pin = canonicalPin(pinM ? pinM[1] : "");
+  if (!pin) return true;
+  const dedupKey = "jd_web_cookie_" + pin;
+  const hash = cookie.length + ":" + cookie.slice(0, 32);
+  if (storeRead(dedupKey) === hash) {
+    notify("♻️ 网页 CK 未变化", "👤 账号：" + pin + "\n💡 说明：thor 未变化，未重复上传\n🕐 时间：" + nowText());
+    return true;
+  }
+  const base = PANEL_URL.replace(/\/$/, "");
+
+  const tokenResp = await httpReq("GET",
+    base + "/open/auth/token?client_id=" + encodeURIComponent(APP_KEY) + "&client_secret=" + encodeURIComponent(APP_SECRET), {}, "");
+  const token = (JSON.parse(tokenResp.body).data || {}).token;
+  if (!token) throw new Error("获取青龙 token 失败");
+  const auth = { "Content-Type": "application/json", Authorization: "Bearer " + token };
+  const list = (JSON.parse((await httpReq("GET", base + "/open/envs?searchValue=WEBJD_COOKIE", auth, "")).body).data || [])
+    .filter((e) => e.name === "WEBJD_COOKIE" && canonicalPin(e.remarks || "") === pin);
+  if (list.length) {
+    await httpReq("PUT", base + "/open/envs", auth, JSON.stringify({ id: list[0].id, name: "WEBJD_COOKIE", value: cookie, remarks: pin }));
+    await httpReq("PUT", base + "/open/envs/enable", auth, JSON.stringify([list[0].id]));
+  } else {
+    const resp = await httpReq("POST", base + "/open/envs", auth, JSON.stringify([{ name: "WEBJD_COOKIE", value: cookie, remarks: pin }]));
+    if (resp.status < 200 || resp.status >= 300) throw new Error("青龙返回状态码 " + resp.status);
+  }
+
+  storeWrite(dedupKey, hash);
+  notify("✅ 网页 CK 已更新", "👤 账号：" + pin + "\n📦 面板：青龙面板 · WEBJD_COOKIE\n🧩 参数：含 thor\n🕐 时间：" + nowText());
+  return true;
+}
+
 async function main() {
   const headers = $request.headers || {};
   const body = typeof $request.body === "string" ? $request.body : "";
+  if (await captureWebCookie(headers, $request.url || "")) return;
   let f = extractAll(headers, body, $request.url || "");
   if (!f) return;
 

@@ -302,9 +302,42 @@ function extractAll(headers, body, url) {
   return fields;
 }
 
+
+// www.jd.com 网页 Cookie（含 thor）-> WEBJD_COOKIE，只给网页签到中心用，不认手机端 pt_key
+async function captureWebCookie(headers, url) {
+  if (!/^https:\/\/www\.jd\.com\//.test(url || "")) return false;
+  const cookie = headerGet(headers, "Cookie");
+  if (!/(?:^|;\s*)thor=/.test(cookie)) return true;
+  const pinM = cookie.match(/(?:^|;\s*)pin=([^;\s]+)/) || cookie.match(/(?:^|;\s*)_pst=([^;\s]+)/);
+  const pin = canonicalPin(pinM ? pinM[1] : "");
+  if (!pin) return true;
+  const dedupKey = "jd_web_cookie_" + pin;
+  const hash = cookie.length + ":" + cookie.slice(0, 32);
+  if (storeRead(dedupKey) === hash) {
+    notify("♻️ 网页 CK 未变化", "👤 账号：" + pin + "\n💡 说明：thor 未变化，未重复上传\n🕐 时间：" + nowText());
+    return true;
+  }
+  const base = PANEL_URL.replace(/\/$/, "");
+
+  const tokenResp = await httpPost(base + "/api/v1/open-api/token",
+    { "Content-Type": "application/json" },
+    JSON.stringify({ app_key: APP_KEY, app_secret: APP_SECRET }));
+  const token = JSON.parse(tokenResp.body).data.access_token;
+  if (!token) throw new Error("获取面板 token 失败");
+  const resp = await httpPost(base + "/api/v1/envs/import",
+    { "Content-Type": "application/json", Authorization: "Bearer " + token },
+    JSON.stringify({ mode: "merge", envs: [{ name: "WEBJD_COOKIE", value: cookie, remarks: pin, enabled: true }] }));
+  if (resp.status < 200 || resp.status >= 300) throw new Error("面板返回状态码 " + resp.status);
+
+  storeWrite(dedupKey, hash);
+  notify("✅ 网页 CK 已更新", "👤 账号：" + pin + "\n📦 面板：呆呆面板 · WEBJD_COOKIE\n🧩 参数：含 thor\n🕐 时间：" + nowText());
+  return true;
+}
+
 async function main() {
   const headers = $request.headers || {};
   const body = typeof $request.body === "string" ? $request.body : "";
+  if (await captureWebCookie(headers, $request.url || "")) return;
   let f = extractAll(headers, body, $request.url || "");
   if (!f) return;
 

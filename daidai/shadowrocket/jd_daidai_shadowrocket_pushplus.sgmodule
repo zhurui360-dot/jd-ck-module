@@ -3,6 +3,7 @@
 
 [Script]
 jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_ck_to_daidai_shadowrocket_pushplus.js, argument=panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&pushplus_token=xxx&pushplus_channel=qq
+jd_web_cookie = type=http-request, pattern=^https://www\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_ck_to_daidai_shadowrocket_pushplus.js, argument=panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&pushplus_token=xxx&pushplus_channel=qq
 
 [MITM]
-hostname = %APPEND% api.m.jd.com
+hostname = %APPEND% api.m.jd.com, www.jd.com

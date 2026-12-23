@@ -217,3 +217,5 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 - 呆呆订阅仓库：`https://github.com/zhurui360-dot/jd-ck-module`注意转换出来只有 pt_key/pt_pin，没有全参数，JDOOOK 不能用；且会写入 WEBJD_COOKIE，不覆盖全参数 JD_COOKIE，全参数账号不要同时开转换任务。
 
 完整教程见 [wskey/README.md](wskey/README.md)：抓取同步、订阅地址、环境变量、定时任务和注意事项。
+
+`WEBJD_COOKIE` 只给网页签到中心用：www.jd.com 登录后的 Cookie，里面要有 thor；账号名用 pin，没有就用 _pst；多账号用 & 或换行；不认手机端 pt_key。抓取模块已加 www.jd.com 规则，浏览器/网页登录京东后自动同步。
