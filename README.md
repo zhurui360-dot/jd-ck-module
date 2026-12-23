@@ -72,3 +72,24 @@
 ## iOS 支持
 
 模块是 Surge 格式，iOS 上 Shadowrocket（小火箭）、Surge、Loon 可导入使用（Quantumult X 的脚本 API 不同，不直接兼容）。步骤：导入模块订阅地址 → 在模块设置里填面板和通知信息 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
+
+## Quantumult X
+
+脚本本身已兼容 Quantumult X（$task / $prefs / $notify），用 QX 重写引用文件导入，四个版本选一个：
+
+- 京东CK上传呆呆面板（TG版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_tg_qx.conf`
+- 京东CK上传呆呆面板（PushPlus版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_pushplus_qx.conf`
+- 京东CK上传青龙面板（TG版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_tg_qx.conf`
+- 京东CK上传青龙面板（PushPlus版）：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_pushplus_qx.conf`
+
+QX 没有模块设置界面，配置写在 BoxJS（或 $prefs）里，键名：
+
+| 键名 | 说明 |
+|---|---|
+| jd_panel_url / jd_ql_url | 呆呆 / 青龙面板地址 |
+| jd_app_key / jd_client_id | 呆呆 app_key / 青龙 client_id |
+| jd_app_secret / jd_client_secret | 呆呆 app_secret / 青龙 client_secret |
+| jd_tg_token、jd_tg_chat | TG 版通知 |
+| jd_pushplus_token、jd_pushplus_channel | PushPlus 版通知，channel 默认 qq |
+
+导入后开启重写和 MitM，安装并信任 CA 证书，打开京东 App 测试。
