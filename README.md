@@ -1,6 +1,6 @@
 # 京东 CK 上传模块
 
-打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到呆呆面板或青龙面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。
+打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。
 
 功能：
 
@@ -9,66 +9,132 @@
 - CK 没变化不重复上传
 - 通知格式：「京东参数获取成功，已上传」/「京东参数重复，未上传」/「京东参数上传失败」，正文带账号和参数状态
 
-按你用的客户端选一个版本导入，不要同时启用多个。
+先选你的面板（呆呆 / 青龙），再选你用的客户端版本导入，不要同时启用多个。
 
 > 通知说明：只有 FlClash 版带 TG / PushPlus / Webhook 推送通知。
 
-## FlClash（带 TG / PushPlus / Webhook 推送通知）
+---
 
-订阅地址：
+# 一、呆呆面板
+
+面板配置：呆呆 Open API 建应用，勾选 envs 权限，拿到 app_key / app_secret。
+
+## 呆呆面板 · FlClash（带推送通知）
 
 - 京东CK上传呆呆面板（TG版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_tg.sgmodule`
 - 京东CK上传呆呆面板（PushPlus版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_pushplus.sgmodule`
+- 京东CK上传呆呆面板（Webhook版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_webhook.sgmodule`
+
+模块设置填：`panel_url`、`app_key`、`app_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
+
+## 呆呆面板 · 小火箭 Shadowrocket
+
+- 京东CK上传呆呆面板（小火箭版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket.sgmodule`
+- 京东CK上传呆呆面板（小火箭TG版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket_tg.sgmodule`
+- 单脚本模式配置片段
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket_config.txt`
+
+导入后编辑模块 argument：`panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx`，TG 版再加 `&tg_token=xxx&tg_chat=xxx`。
+
+## 呆呆面板 · Surge / Loon
+
+- 京东CK上传呆呆面板（iOS版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_ios.sgmodule`
+
+模块设置填：`panel_url`、`app_key`、`app_secret`。
+
+## 呆呆面板 · Quantumult X
+
+- 京东CK上传呆呆面板（Quantumult X版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_qx.conf`
+
+BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`。
+
+---
+
+# 二、青龙面板
+
+面板配置：青龙系统设置 → 应用设置建应用，勾选 envs 权限，拿到 client_id / client_secret。
+
+## 青龙面板 · FlClash（带推送通知）
+
 - 京东CK上传青龙面板（TG版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_tg.sgmodule`
 - 京东CK上传青龙面板（PushPlus版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_pushplus.sgmodule`
-- 京东CK上传呆呆面板（Webhook版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_webhook.sgmodule`
 - 京东CK上传青龙面板（Webhook版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_webhook.sgmodule`
 
-使用说明：
+模块设置填：`ql_url`、`client_id`、`client_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
+
+## 青龙面板 · 小火箭 Shadowrocket
+
+- 京东CK上传青龙面板（小火箭版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket.sgmodule`
+- 京东CK上传青龙面板（小火箭TG版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket_tg.sgmodule`
+- 单脚本模式配置片段
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket_config.txt`
+
+导入后编辑模块 argument：`ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx`，TG 版再加 `&tg_token=xxx&tg_chat=xxx`。
+
+## 青龙面板 · Surge / Loon
+
+- 京东CK上传青龙面板（iOS版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_ios.sgmodule`
+
+模块设置填：`ql_url`、`client_id`、`client_secret`。
+
+## 青龙面板 · Quantumult X
+
+- 京东CK上传青龙面板（Quantumult X版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_qx.conf`
+
+BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`。
+
+---
+
+# 三、客户端使用说明
+
+## FlClash
 
 1. FlClash 更新到带 MITM 功能的版本（v0.9.6+）。
 2. 工具 → MITM → 证书：生成 CA 证书并安装；安卓需 root 把 CA 移入系统证书存储（Magisk 证书模块），京东 App 才会信任。
 3. MITM 主机名只填 `api.m.jd.com`；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
 4. 工具 → MITM → 模块：粘贴订阅地址导入，启用模块，出口选 DIRECT。
-5. 打开模块设置填写（只保存在手机本地，不要把密钥发给任何人），设置项见下方「配置项」。
+5. 打开模块设置填写面板和通知信息（只保存在手机本地，不要把密钥发给任何人）。
 6. 开启 FlClash 连接和 MITM，打开京东 App「我的」页面，收到「京东参数获取成功，已上传」通知即完成，去面板确认 `JD_COOKIE` 更新时间。
 7. 以后脚本更新：在 FlClash 模块详情里点更新即可，设置不会丢失。
 
-## iOS 小火箭（Shadowrocket）详细教程
+通知配置项（仅 FlClash 版）：
+
+| 设置项 | 说明 |
+|---|---|
+| tg_token | Telegram Bot Token（@BotFather 创建） |
+| tg_chat | Telegram chat_id，先给机器人发一条消息再获取 |
+| pushplus_token | PushPlus token |
+| pushplus_channel | PushPlus 渠道，自己选：qq（QQ 机器人）/ wechat（微信公众号）/ clawbot（微信 ClawBot）/ cp（企业微信）/ mail（邮箱）/ sms（短信）/ webhook，默认 qq |
+| webhook_url | Webhook 地址，成功/重复/失败时 POST JSON {title, content, text}；地址里带 & 要写成 %26 |
+
+PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发一条消息激活；每推送 10 条或每 24 小时需再主动对话一次，通知频繁时不如 QQ 渠道省事。
+
+## 小火箭 Shadowrocket 详细教程
 
 小火箭没有模块设置界面，面板信息要写在模块的 argument 里，导入后编辑一次即可。
 
-### 方式一：模块导入（推荐）
-
-订阅地址：
-
-- 京东CK上传呆呆面板（小火箭版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket.sgmodule`
-- 京东CK上传青龙面板（小火箭版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket.sgmodule`
-- 京东CK上传呆呆面板（小火箭TG版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket_tg.sgmodule`
-- 京东CK上传青龙面板（小火箭TG版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket_tg.sgmodule`
-
-详细步骤：
+方式一：模块导入（推荐）
 
 1. 打开小火箭，底部「配置」，确认当前使用的是你平时用的配置（不要新建空白配置）。
-2. 在当前配置上点 ⓘ 进入详情，找到「模块」→「+」，粘贴上面的订阅地址导入；呆呆和青龙选一个，不要两个都开。
-3. 导入后点开这个模块编辑，把 argument 里的占位符改成你自己的面板信息：
-   - 呆呆版：`argument=panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx`
-   - 青龙版：`argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx`
-   - `&` 是分隔符，必须保留，不要删；地址结尾不要加 `/`。
-   - 面板密钥获取：呆呆在 Open API 建应用勾选 envs 权限；青龙在系统设置 → 应用设置建应用勾选 envs 权限。
+2. 在当前配置上点 ⓘ 进入详情，找到「模块」→「+」，粘贴订阅地址导入；呆呆和青龙选一个，不要两个都开。
+3. 导入后点开这个模块编辑，把 argument 里的占位符改成你自己的面板信息，`&` 是分隔符必须保留，地址结尾不要加 `/`。
 4. 保存后确认模块开关是打开状态。
 5. 生成并安装 CA 证书（位置在小火箭的配置详情里，不在底部「设置」页）：
-   - 小火箭底部「配置」→ 当前配置点 ⓘ 进详情 → 找到「HTTPS 解密」点进去 →「证书」→「生成新的 CA 证书」。
+   - 小火箭底部「配置」→ 当前配置点 ⓘ 进详情 →「HTTPS 解密」→「证书」→「生成新的 CA 证书」。
    - 生成后点「安装证书」，按提示允许下载描述文件。
    - 打开 iOS「设置」，顶部会出现「已下载描述文件」，点进去安装；没有的话去「设置 → 通用 → VPN 与设备管理」里找刚下载的描述文件安装。
    - 再到「设置 → 通用 → 关于本机 → 证书信任设置」，把 Shadowrocket 证书的信任开关打开。这一步不做，解密不生效。
@@ -83,68 +149,21 @@
 - 上传失败：检查面板地址手机能不能访问、密钥对不对、应用有没有勾 envs 权限。
 - 京东打不开：证书信任没打开，或 MITM 主机名填了 `*.jd.com`，只留 `api.m.jd.com`。
 
-### 方式二：单脚本模式（自己往配置文件里加）
+方式二：单脚本模式（自己往配置文件里加）
 
-不用模块，把配置片段合并进你的配置文件：
+把配置片段里的 [Script] 和 [MITM] 两段合并进配置文件（已有同名段落就把内容加进去，不要重复建段），argument 改成自己的面板信息，证书和 HTTPS 解密步骤同上。效果和模块版一样，更新脚本需自己改配置。
 
-- 呆呆版配置片段：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket_config.txt`
-- 青龙版配置片段：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket_config.txt`
+## Surge / Loon
 
-把片段里的 [Script] 和 [MITM] 两段合并进配置文件（已有同名段落就把内容加进去，不要重复建段），argument 改成自己的面板信息，证书和 HTTPS 解密步骤同上。效果和模块版一样，更新脚本需自己改配置。
-
-## iOS Surge / Loon
-
-订阅地址：
-
-- 京东CK上传呆呆面板（iOS版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_ios.sgmodule`
-- 京东CK上传青龙面板（iOS版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_ios.sgmodule`
-
-使用说明：导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
+导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
 
 ## Quantumult X
 
-订阅地址：
+配置 → 重写 → 引用资源，粘贴订阅地址导入 → 开启重写和 MitM，安装并信任 CA 证书 → 面板配置写在 BoxJS → 打开京东 App 测试。
 
-- 京东CK上传呆呆面板（Quantumult X版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_qx.conf`
-- 京东CK上传青龙面板（Quantumult X版）
-  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_qx.conf`
+---
 
-使用说明：配置 → 重写 → 引用资源，粘贴订阅地址导入 → 开启重写和 MitM，安装并信任 CA 证书 → 面板配置写在 BoxJS（键名见下方）→ 打开京东 App 测试。
-
-## 配置项
-
-呆呆面板：
-
-| 模块设置 / BoxJS 键名 | 说明 |
-|---|---|
-| panel_url / jd_panel_url | 呆呆面板地址，如 http://1.2.3.4:5700 |
-| app_key / jd_app_key | 呆呆 Open API 应用的 app_key（勾选 envs 权限） |
-| app_secret / jd_app_secret | 呆呆 Open API 应用的 app_secret |
-
-青龙面板：
-
-| 模块设置 / BoxJS 键名 | 说明 |
-|---|---|
-| ql_url / jd_ql_url | 青龙面板地址，如 http://1.2.3.4:5700 |
-| client_id / jd_client_id | 青龙应用的 client_id（系统设置 → 应用设置，勾选 envs 权限） |
-| client_secret / jd_client_secret | 青龙应用的 client_secret |
-
-通知（仅 FlClash 版）：
-
-| 设置项 | 说明 |
-|---|---|
-| tg_token | Telegram Bot Token（@BotFather 创建） |
-| tg_chat | Telegram chat_id，先给机器人发一条消息再获取 |
-| pushplus_token | PushPlus token |
-| webhook_url | Webhook 地址，成功/重复/失败时 POST JSON {title, content, text}；地址里带 & 要写成 %26 |
-| pushplus_channel | PushPlus 渠道，自己选：qq（QQ 机器人）/ wechat（微信公众号）/ clawbot（微信 ClawBot）/ cp（企业微信）/ mail（邮箱）/ sms（短信）/ webhook，默认 qq |
-
-PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发一条消息激活；每推送 10 条或每 24 小时需再主动对话一次，通知频繁时不如 QQ 渠道省事。
-
-## 说明
+# 四、说明
 
 - 密钥只填在手机模块设置 / BoxJS 里，仓库脚本不含任何密钥。
 - PushPlus 的 QQ 机器人渠道只显示通知标题，点详情看正文。
