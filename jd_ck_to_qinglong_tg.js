@@ -325,7 +325,7 @@ async function main() {
     if ((last.value === value || sameAccount) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
-        notify("重复 " + pin, "账号 " + pin + "，与上次相同，未重复上传" +
+        notify("京东参数重复，未上传", "账号 " + pin + "，与上次相同，未重复上传" +
           (missing.length ? "，缺 " + missing.join("/") : "，参数齐全"));
       }
       return;
@@ -379,14 +379,14 @@ async function main() {
 
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now }));
   notify(
-    "成功 " + remarks,
+    "京东参数获取成功，已上传",
     "账号 " + remarks + (missing.length ? "，但缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "，参数齐全")
   );
 }
 
 main()
   .catch((e) => {
-    notify("失败 " + (CURRENT_PIN || "未知账号"), String(e && e.message ? e.message : e));
+    notify("京东参数上传失败", "账号 " + (CURRENT_PIN || "未知账号") + "，" + String(e && e.message ? e.message : e));
   })
   .finally(async () => {
     try { await Promise.all(PUSH_PENDING); } catch (e) {}
