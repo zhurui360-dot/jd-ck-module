@@ -11,9 +11,9 @@
 
 按你用的客户端选一个版本导入，不要同时启用多个。
 
-> 通知说明：只有 FlClash 版带 TG / PushPlus 推送通知。
+> 通知说明：只有 FlClash 版带 TG / PushPlus / Webhook 推送通知。
 
-## FlClash（带 TG / PushPlus 推送通知）
+## FlClash（带 TG / PushPlus / Webhook 推送通知）
 
 订阅地址：
 
@@ -25,6 +25,10 @@
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_tg.sgmodule`
 - 京东CK上传青龙面板（PushPlus版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_pushplus.sgmodule`
+- 京东CK上传呆呆面板（Webhook版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_webhook.sgmodule`
+- 京东CK上传青龙面板（Webhook版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_webhook.sgmodule`
 
 使用说明：
 
@@ -48,6 +52,10 @@
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket.sgmodule`
 - 京东CK上传青龙面板（小火箭版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket.sgmodule`
+- 京东CK上传呆呆面板（小火箭TG版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket_tg.sgmodule`
+- 京东CK上传青龙面板（小火箭TG版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket_tg.sgmodule`
 
 详细步骤：
 
@@ -131,6 +139,7 @@
 | tg_token | Telegram Bot Token（@BotFather 创建） |
 | tg_chat | Telegram chat_id，先给机器人发一条消息再获取 |
 | pushplus_token | PushPlus token |
+| webhook_url | Webhook 地址，成功/重复/失败时 POST JSON {title, content, text}；地址里带 & 要写成 %26 |
 | pushplus_channel | PushPlus 渠道，自己选：qq（QQ 机器人）/ wechat（微信公众号）/ clawbot（微信 ClawBot）/ cp（企业微信）/ mail（邮箱）/ sms（短信）/ webhook，默认 qq |
 
 PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发一条消息激活；每推送 10 条或每 24 小时需再主动对话一次，通知频繁时不如 QQ 渠道省事。
