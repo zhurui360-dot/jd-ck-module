@@ -36,7 +36,51 @@
 6. 开启 FlClash 连接和 MITM，打开京东 App「我的」页面，收到「京东参数获取成功，已上传」通知即完成，去面板确认 `JD_COOKIE` 更新时间。
 7. 以后脚本更新：在 FlClash 模块详情里点更新即可，设置不会丢失。
 
-## iOS 小火箭 / Surge / Loon
+## iOS 小火箭（Shadowrocket）详细教程
+
+小火箭没有模块设置界面，面板信息要写在模块的 argument 里，导入后编辑一次即可。
+
+### 方式一：模块导入（推荐）
+
+订阅地址：
+
+- 京东CK上传呆呆面板（小火箭版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket.sgmodule`
+- 京东CK上传青龙面板（小火箭版）
+  `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket.sgmodule`
+
+详细步骤：
+
+1. 打开小火箭，底部「配置」，确认当前使用的是你平时用的配置（不要新建空白配置）。
+2. 在当前配置上点 ⓘ 进入详情，找到「模块」→「+」，粘贴上面的订阅地址导入；呆呆和青龙选一个，不要两个都开。
+3. 导入后点开这个模块编辑，把 argument 里的占位符改成你自己的面板信息：
+   - 呆呆版：`argument=panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx`
+   - 青龙版：`argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx`
+   - `&` 是分隔符，必须保留，不要删；地址结尾不要加 `/`。
+   - 面板密钥获取：呆呆在 Open API 建应用勾选 envs 权限；青龙在系统设置 → 应用设置建应用勾选 envs 权限。
+4. 保存后确认模块开关是打开状态。
+5. 生成并安装 CA 证书：配置详情 → HTTPS 解密 → 生成新的 CA 证书 → 安装证书，按提示在 iOS「设置」里安装描述文件，再到「设置 → 通用 → 关于本机 → 证书信任设置」把这个证书的信任开关打开。
+6. 回到小火箭，配置详情 → HTTPS 解密，打开开关；MITM 主机名里应包含 `api.m.jd.com`（模块已带，没有就手动加）。
+7. 打开小火箭连接开关，打开京东 App「我的」页面逛一下。
+8. 去面板看 `JD_COOKIE` 的更新时间和备注（备注是京东账号），更新了就是成功；同账号只会保留一条。
+
+排查：
+
+- 面板没更新：先看小火箭日志里有没有 jd_full_upload 的报错；没有日志多半是 HTTPS 解密没开或证书没信任。
+- 提示配置未填：argument 里的占位符没改，或 `&` 被删了。
+- 上传失败：检查面板地址手机能不能访问、密钥对不对、应用有没有勾 envs 权限。
+- 京东打不开：证书信任没打开，或 MITM 主机名填了 `*.jd.com`，只留 `api.m.jd.com`。
+
+### 方式二：单脚本模式（自己往配置文件里加）
+
+不用模块，把配置片段合并进你的配置文件：
+
+- 呆呆版配置片段：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_daidai_shadowrocket_config.txt`
+- 青龙版配置片段：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_shadowrocket_config.txt`
+
+把片段里的 [Script] 和 [MITM] 两段合并进配置文件（已有同名段落就把内容加进去，不要重复建段），argument 改成自己的面板信息，证书和 HTTPS 解密步骤同上。效果和模块版一样，更新脚本需自己改配置。
+
+## iOS Surge / Loon
 
 订阅地址：
 
@@ -45,7 +89,7 @@
 - 京东CK上传青龙面板（iOS版）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/jd_qinglong_ios.sgmodule`
 
-使用说明：导入订阅地址 → 模块设置里填面板三项→ 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
+使用说明：导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
 
 ## Quantumult X
 
