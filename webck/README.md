@@ -5,7 +5,8 @@
 ## 安装
 
 1. 手机浏览器装油猴：安卓用 Kiwi Browser 或狐猴浏览器装 Tampermonkey 扩展，iPhone 用 Safari 的 Userscripts 扩展。
-2. 安装脚本：https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/webck/jd_webck.user.js
+2. Tampermonkey 设置里配置模式改「高级」，「允许脚本访问 Cookie」改成「全部」，不然读不到 HttpOnly 的 thor。
+3. 安装脚本：https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/webck/jd_webck.user.js
 3. 打开 www.jd.com 登录京东，页面右下角点「同步网页CK」。
 4. 第一次会依次问面板类型（daidai/qinglong）、面板地址、app_key/client_id、app_secret/client_secret，填完记住，下次不用再填。密钥只存在浏览器本地。
 5. 提示「✅ 网页 CK 已同步」后去面板确认 `WEBJD_COOKIE`。

@@ -210,7 +210,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 安装地址：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/webck/jd_webck.user.js`
 
 1. 安卓用 Kiwi Browser 或狐猴浏览器装 Tampermonkey 扩展，iPhone 用 Safari 的 Userscripts 扩展。
-2. 打开安装地址，点安装。
+2. 打开安装地址，点安装。Tampermonkey 设置里配置模式改「高级」，「允许脚本访问 Cookie」改成「全部」，不然读不到 HttpOnly 的 thor。
 3. 打开 www.jd.com 登录京东，点页面右下角「同步网页CK」按钮。
 4. 第一次依次填面板类型（daidai 或 qinglong）、面板地址、app_key/client_id、app_secret/client_secret，填完记住，密钥只存在浏览器本地。
 5. 提示「✅ 网页 CK 已同步」后，去面板确认 `WEBJD_COOKIE` 有值、备注是账号。
