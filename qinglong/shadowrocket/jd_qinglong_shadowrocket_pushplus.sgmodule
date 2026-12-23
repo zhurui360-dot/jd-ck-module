@@ -3,7 +3,7 @@
 
 [Script]
 jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_ck_to_qinglong_shadowrocket_pushplus.js, argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx&pushplus_token=xxx&pushplus_channel=qq
-jd_web_cookie = type=http-request, pattern=^https://www\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_ck_to_qinglong_shadowrocket_pushplus.js, argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx&pushplus_token=xxx&pushplus_channel=qq
+jd_web_cookie = type=http-request, pattern=^https://(www|home|passport|my)\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_ck_to_qinglong_shadowrocket_pushplus.js, argument=ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx&pushplus_token=xxx&pushplus_channel=qq
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, www.jd.com
+hostname = %APPEND% api.m.jd.com, www.jd.com, home.jd.com, passport.jd.com, my.jd.com

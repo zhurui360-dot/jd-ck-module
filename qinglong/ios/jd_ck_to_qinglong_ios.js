@@ -265,7 +265,7 @@ function extractAll(headers, body, url) {
 
 // www.jd.com 网页 Cookie（含 thor）-> WEBJD_COOKIE，只给网页签到中心用，不认手机端 pt_key
 async function captureWebCookie(headers, url) {
-  if (!/^https:\/\/www\.jd\.com\//.test(url || "")) return false;
+  if (!/^https:\/\/(www|home|passport|my)\.jd\.com\//.test(url || "")) return false;
   const cookie = headerGet(headers, "Cookie");
   console.log("web cookie check thor=" + /(?:^|;\s*)thor=/.test(cookie) + " pin=" + /(?:^|;\s*)(pin|_pst)=/.test(cookie) + " len=" + cookie.length);
   if (!/(?:^|;\s*)thor=/.test(cookie)) return true;
