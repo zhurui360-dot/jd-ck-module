@@ -73,6 +73,12 @@ function localNotify(title, body) {
     $notify(title, "", body);
   }
 }
+
+function nowText() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
 function notify(title, body, push) {
   if (push !== false && TG_TOKEN && TG_CHAT) {
     PUSH_PENDING.push(httpPost(
@@ -310,7 +316,7 @@ async function main() {
     const nowCfg = Date.now();
     if (nowCfg - Number(storeRead("jd_full_last_cfg_notify") || 0) > 10 * 60 * 1000) {
       storeWrite("jd_full_last_cfg_notify", String(nowCfg));
-      notify("京东参数上传", "请先在模块设置里填 panel_url / app_key / app_secret");
+      notify("⚙️ 京东 CK 未配置", "请先在模块设置里填 panel_url / app_key / app_secret");
     }
     return;
   }
@@ -344,8 +350,7 @@ async function main() {
     if ((last.value === value || sameAccount) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
-        notify("京东参数重复，未上传", "账号 " + pin + "，与上次相同，未重复上传" +
-          (missing.length ? "，缺 " + missing.join("/") : "，参数齐全"));
+        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
       }
       return;
     }
@@ -417,17 +422,12 @@ async function main() {
   }
 
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now, pushTime: now }));
-  notify(
-    "京东参数获取成功，已上传",
-    "账号 " + remarks +
-    (missing.length ? "，但缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "，参数齐全") +
-    (handled ? "，面板已去重只留一条" : "，面板侧去重未确认，请看面板是否仍有重复")
-  );
+  notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：呆呆面板 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + (handled ? "\n🔁 去重：已清理，只保留一条" : "\n🔁 去重：未确认，请看面板是否仍有重复") + "\n🕐 时间：" + nowText());
 }
 
 main()
   .catch((e) => {
-    notify("京东参数上传失败", "账号 " + (CURRENT_PIN || "未知账号") + "，" + String(e && e.message ? e.message : e));
+    notify("❌ 京东 CK 上传失败", "👤 账号：" + (CURRENT_PIN || "未知账号") + "\n⚠️ 原因：" + String(e && e.message ? e.message : e) + "\n🕐 时间：" + nowText());
   })
   .finally(async () => {
     try { await Promise.all(PUSH_PENDING); } catch (e) {}
