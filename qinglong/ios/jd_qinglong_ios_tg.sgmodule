@@ -1,10 +1,10 @@
 #!name=京东CK·青龙·iOSTG
 #!desc=Capture JD full parameters from api.m.jd.com, upload to 青龙 panel, notify via TG. For Surge/Loon.
-#!arguments=ql_url:,client_id:,client_secret:tg_token:,tg_chat:
+#!arguments=ql_url:,client_id:,client_secret:tg_token:,tg_chat:,tg_api_url:https://api.telegram.org
 #!arguments-desc=Fill Qinglong panel_url/client_id/client_secret and tg_token/tg_chat. Stored only on this device.
 
 [Script]
-jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_ck_to_qinglong_ios_tg.js, argument=ql_url={{{ql_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}&tg_token={{{tg_token}}}&tg_chat={{{tg_chat}}}
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_ck_to_qinglong_ios_tg.js, argument=ql_url={{{ql_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}&tg_token={{{tg_token}}}&tg_chat={{{tg_chat}}}&tg_api_url={{{tg_api_url}}}
 
 [MITM]
 hostname = %APPEND% api.m.jd.com

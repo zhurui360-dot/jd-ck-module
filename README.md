@@ -28,7 +28,7 @@
 - 京东CK·呆呆·Webhook
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_webhook.sgmodule`
 
-模块设置填：`panel_url`、`app_key`、`app_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
+模块设置填：`panel_url`、`app_key`、`app_secret`，再填对应通知项（tg_token/tg_chat/tg_api_url、pushplus_token/pushplus_channel、webhook_url）。
 
 ## 呆呆面板 · 小火箭 Shadowrocket
 
@@ -43,7 +43,7 @@
 - 单脚本模式配置片段
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket_config.txt`
 
-导入后编辑模块 argument：`panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
+导入后编辑模块 argument：`panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx&tg_api_url=https://api.telegram.org`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
 
 ## 呆呆面板 · Surge / Loon
 
@@ -69,7 +69,7 @@
 - 京东CK·呆呆·Webhook（QX）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_webhook_qx.conf`
 
-BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
+BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`/`jd_tg_api_url`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
 
 ---
 
@@ -86,7 +86,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 - 京东CK·青龙·Webhook
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_webhook.sgmodule`
 
-模块设置填：`ql_url`、`client_id`、`client_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
+模块设置填：`ql_url`、`client_id`、`client_secret`，再填对应通知项（tg_token/tg_chat/tg_api_url、pushplus_token/pushplus_channel、webhook_url）。
 
 ## 青龙面板 · 小火箭 Shadowrocket
 
@@ -101,7 +101,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 - 单脚本模式配置片段
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket_config.txt`
 
-导入后编辑模块 argument：`ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
+导入后编辑模块 argument：`ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx&tg_api_url=https://api.telegram.org`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
 
 ## 青龙面板 · Surge / Loon
 
@@ -127,7 +127,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 - 京东CK·青龙·Webhook（QX）
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_webhook_qx.conf`
 
-BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
+BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再加 `jd_tg_token`/`jd_tg_chat`/`jd_tg_api_url`、`jd_pushplus_token`/`jd_pushplus_channel` 或 `jd_webhook_url`。
 
 ---
 
@@ -202,3 +202,5 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 - CK 未变化时也会发「♻️ 京东 CK 未变化」通知，频繁打开京东会刷屏，属正常现象。
 
 通知格式：成功「✅ 京东 CK 已更新」、未变化「♻️ 京东 CK 未变化」、失败「❌ 京东 CK 上传失败」，正文分行显示账号、面板、参数、去重和时间。
+
+TG 通知的 `tg_api_url` 默认 `https://api.telegram.org`，没有科学上网环境时可填自己的 TG API 反代/中转地址（形如 `https://你的域名/tg/密钥`，不要带末尾斜杠），脚本会在后面拼 `/bot<tg_token>/sendMessage`，tg_token 和 tg_chat 照常填。

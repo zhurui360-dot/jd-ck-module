@@ -9,6 +9,7 @@ let PANEL_URL = "https://你的面板域名或IP:5700";
 let APP_KEY = "在这里填 app_key";
 let APP_SECRET = "在这里填 app_secret";
 let TG_TOKEN = "";
+let TG_API_URL = "https://api.telegram.org";
 let TG_CHAT = "";
 
 // 也可以在 FlClash 模块参数里配置（推荐，换脚本不用重填）：
@@ -26,6 +27,7 @@ if (typeof $argument !== "undefined" && $argument) {
   if (pick("client_secret")) APP_SECRET = pick("client_secret");
   if (pick("tg_token")) TG_TOKEN = pick("tg_token");
   if (pick("tg_chat")) TG_CHAT = pick("tg_chat");
+  if (pick("tg_api_url")) TG_API_URL = pick("tg_api_url").replace(/\/+$/, "");
 }
 
 // v3：换上带面板侧去重的版本后，旧的去重记录不能挡住第一次清理，
@@ -42,6 +44,7 @@ if (typeof $prefs !== "undefined") {
   if (pv("jd_client_secret")) APP_SECRET = pv("jd_client_secret");
   if (typeof TG_TOKEN !== "undefined" && pv("jd_tg_token")) TG_TOKEN = pv("jd_tg_token");
   if (typeof TG_CHAT !== "undefined" && pv("jd_tg_chat")) TG_CHAT = pv("jd_tg_chat");
+  if (pv("jd_tg_api_url")) TG_API_URL = pv("jd_tg_api_url").replace(/\/+$/, "");
   if (typeof PUSHPLUS_TOKEN !== "undefined" && pv("jd_pushplus_token")) PUSHPLUS_TOKEN = pv("jd_pushplus_token");
   if (typeof PUSHPLUS_CHANNEL !== "undefined" && pv("jd_pushplus_channel")) PUSHPLUS_CHANNEL = pv("jd_pushplus_channel");
 }
@@ -83,7 +86,7 @@ function nowText() {
 function notify(title, body, push) {
   if (push !== false && TG_TOKEN && TG_CHAT) {
     PUSH_PENDING.push(httpPost(
-      "https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage",
+      TG_API_URL + "/bot" + TG_TOKEN + "/sendMessage",
       { "Content-Type": "application/json" },
       JSON.stringify({ chat_id: TG_CHAT, text: title + "\n" + body })
     ).then((resp) => {
