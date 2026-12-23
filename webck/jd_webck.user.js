@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.1.0
+// @version      1.1.1
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -84,16 +84,24 @@
             { "Content-Type": "application/json" },
             JSON.stringify({ app_key: key, app_secret: secret }))).responseText);
           const token = t.data.access_token;
-          let existing = "";
+          const auth = { "Content-Type": "application/json", Authorization: "Bearer " + token };
+          let rows = [];
           try {
-            const envs = JSON.parse((await req("GET", base + "/api/v1/envs?search=WEBJD_COOKIE",
-              { Authorization: "Bearer " + token })).responseText);
-            const rows = (envs.data && (envs.data.list || envs.data)) || [];
-            existing = (Array.isArray(rows) ? rows : []).filter((e) => e.name === "WEBJD_COOKIE").map((e) => e.value).join("&");
+            const envs = JSON.parse((await req("GET", base + "/api/v1/envs?search=WEBJD_COOKIE", auth)).responseText);
+            const data = (envs.data && (envs.data.list || envs.data)) || [];
+            rows = (Array.isArray(data) ? data : []).filter((e) => e.name === "WEBJD_COOKIE");
           } catch (e) {}
-          await req("POST", base + "/api/v1/envs/import",
-            { "Content-Type": "application/json", Authorization: "Bearer " + token },
-            JSON.stringify({ mode: "merge", envs: [{ name: "WEBJD_COOKIE", value: mergeValue(existing, cookie, pin), remarks: "多账号", enabled: true }] }));
+          const merged = mergeValue(rows.map((e) => e.value).join("&"), cookie, pin);
+          if (rows.length && rows[0].id) {
+            await req("PUT", base + "/api/v1/envs/" + rows[0].id, auth,
+              JSON.stringify({ name: "WEBJD_COOKIE", value: merged, remarks: "多账号", enabled: true }));
+            for (const extra of rows.slice(1)) {
+              if (extra.id) await req("DELETE", base + "/api/v1/envs/" + extra.id, auth);
+            }
+          } else {
+            await req("POST", base + "/api/v1/envs/import", auth,
+              JSON.stringify({ mode: "merge", envs: [{ name: "WEBJD_COOKIE", value: merged, remarks: "多账号", enabled: true }] }));
+          }
         }
         alert("✅ 网页 CK 已同步：" + pin);
       } catch (e) {
