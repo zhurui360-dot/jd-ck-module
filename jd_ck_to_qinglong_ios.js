@@ -56,16 +56,8 @@ const PUSH_PENDING = [];
 const IS_IOS_CLIENT = (typeof $task !== "undefined") ||
   (typeof $environment !== "undefined" && $environment && /iOS|macOS|tvOS/i.test($environment.system || ""));
 let CURRENT_PIN = "";
-function localNotify(title, body) {
-  console.log("[JD] " + title + " " + body);
-  if (typeof $notification !== "undefined" && $notification.post) {
-    $notification.post(title, "", body);
-  } else if (typeof $notify !== "undefined") {
-    $notify(title, "", body);
-  }
-}
 function notify(title, body, push) {
-  localNotify(title, body);
+  console.log("[JD] " + title + " " + body);
 }
 
 function httpPost(url, headers, body) {
