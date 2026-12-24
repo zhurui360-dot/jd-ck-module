@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.3.2
+// @version      1.3.3
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -139,7 +139,7 @@
         }
         GM_setValue("last_hash_" + pin, cookie.length + ":" + cookie.slice(0, 64));
         btn.textContent = "✅ 已同步";
-        await pushNotify("✅ 网页 CK 已更新", "👤 账号：" + pin + "\n📦 面板：" + panel + " · WEBJD_COOKIE\n🧩 参数：含 thor", pin);
+        await pushNotify("🌐 京东网页 CK 已同步", "👤 账号：" + pin + "\n🌐 来源：京东网页版 www.jd.com（非 App 全参数）\n📦 面板：" + panel + " · WEBJD_COOKIE\n🧩 参数：含 thor", pin);
         if (!auto) alert("✅ 网页 CK 已同步：" + pin);
       } catch (e) {
         alert("❌ 同步失败：" + e);

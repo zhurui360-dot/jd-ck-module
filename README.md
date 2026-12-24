@@ -215,4 +215,4 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 4. 第一次依次填面板类型（daidai 或 qinglong）、面板地址、app_key/client_id、app_secret/client_secret，填完记住，密钥只存在浏览器本地。
 5. 提示「✅ 网页 CK 已同步」后，去面板确认 `WEBJD_COOKIE` 有值、备注是账号。
 
-网页 CK 更新通知同一账号 10 分钟内最多一次，同步本身不受影响。
+网页 CK 更新通知标题为「🌐 京东网页 CK 已同步」，与 App 全参数的「✅ 京东 CK 已更新」区分；同一账号 10 分钟内最多一次，同步本身不受影响。
