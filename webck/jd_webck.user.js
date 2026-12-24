@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.2.0
+// @version      1.3.0
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -44,6 +44,34 @@
     parts.push(cookie);
     return parts.join("&");
   }
+
+  async function pushNotify(title, content) {
+    const tgToken = GM_getValue("tg_token", "");
+    const tgChat = GM_getValue("tg_chat", "");
+    const webhook = GM_getValue("webhook_url", "");
+    try {
+      if (tgToken && tgChat) {
+        await req("POST", "https://api.telegram.org/bot" + tgToken + "/sendMessage",
+          { "Content-Type": "application/json" },
+          JSON.stringify({ chat_id: tgChat, text: title + "\n" + content }));
+      }
+      if (webhook) {
+        await req("POST", webhook, { "Content-Type": "application/json" },
+          JSON.stringify({ title: title, content: content, text: title + "\n" + content }));
+      }
+    } catch (e) {}
+  }
+  function setupNotify() {
+    if (GM_getValue("notify_setup", "")) return;
+    GM_setValue("notify_setup", "1");
+    const tgToken = prompt("TG Bot Token（不用填空）") || "";
+    if (tgToken.trim()) {
+      GM_setValue("tg_token", tgToken.trim());
+      GM_setValue("tg_chat", (prompt("TG Chat ID") || "").trim());
+    }
+    const webhook = prompt("Webhook 地址（不用填空）") || "";
+    if (webhook.trim()) GM_setValue("webhook_url", webhook.trim());
+  }
   async function sync(auto) {
     btn.textContent = "同步中...";
     GM_cookie.list({ url: "https://www.jd.com/" }, (baseCookies, baseError) => {
@@ -60,6 +88,7 @@
       const cookie = (cookies || []).map((c) => c.name + "=" + c.value).join("; ");
       if (auto && GM_getValue("last_hash_" + pin, "") === cookie.length + ":" + cookie.slice(0, 64)) { btn.textContent = "同步网页CK"; return; }
       if (auto && !GM_getValue("panel_url", "")) { btn.textContent = "同步网页CK"; return; }
+      if (!auto) setupNotify();
       const panel = cfg("panel_type", "面板类型 daidai 或 qinglong");
       const base = cfg("panel_url", "面板地址 https://xxx").replace(/\/$/, "");
       try {
@@ -107,6 +136,7 @@
         }
         GM_setValue("last_hash_" + pin, cookie.length + ":" + cookie.slice(0, 64));
         btn.textContent = "✅ 已同步";
+        await pushNotify("✅ 网页 CK 已更新", "👤 账号：" + pin + "\n📦 面板：" + panel + " · WEBJD_COOKIE\n🧩 参数：含 thor");
         if (!auto) alert("✅ 网页 CK 已同步：" + pin);
       } catch (e) {
         alert("❌ 同步失败：" + e);
