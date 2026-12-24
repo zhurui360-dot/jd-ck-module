@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.3.1
+// @version      1.3.2
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -45,7 +45,10 @@
     return parts.join("&");
   }
 
-  async function pushNotify(title, content) {
+  async function pushNotify(title, content, pin) {
+    const now = Date.now();
+    if (now - Number(GM_getValue("last_notify_" + pin, 0)) < 10 * 60 * 1000) return;
+    GM_setValue("last_notify_" + pin, now);
     const tgToken = GM_getValue("tg_token", "");
     const tgChat = GM_getValue("tg_chat", "");
     const webhook = GM_getValue("webhook_url", "");
@@ -136,7 +139,7 @@
         }
         GM_setValue("last_hash_" + pin, cookie.length + ":" + cookie.slice(0, 64));
         btn.textContent = "✅ 已同步";
-        await pushNotify("✅ 网页 CK 已更新", "👤 账号：" + pin + "\n📦 面板：" + panel + " · WEBJD_COOKIE\n🧩 参数：含 thor");
+        await pushNotify("✅ 网页 CK 已更新", "👤 账号：" + pin + "\n📦 面板：" + panel + " · WEBJD_COOKIE\n🧩 参数：含 thor", pin);
         if (!auto) alert("✅ 网页 CK 已同步：" + pin);
       } catch (e) {
         alert("❌ 同步失败：" + e);
