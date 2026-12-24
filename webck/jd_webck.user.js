@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         京东网页 CK 同步
 // @namespace    jd-ck-module
-// @version      1.3.0
+// @version      1.3.1
 // @description  读取 www.jd.com 登录 Cookie（含 thor），同步到呆呆/青龙面板 WEBJD_COOKIE
 // @match        https://www.jd.com/*
 // @match        https://home.jd.com/*
@@ -145,5 +145,15 @@
     });
   }
   btn.onclick = () => sync(false);
+  const setBtn = document.createElement("button");
+  setBtn.textContent = "设置通知";
+  setBtn.style.cssText = "position:fixed;right:12px;bottom:130px;z-index:99999;padding:8px 12px;border-radius:20px;border:0;background:#333;color:#fff;font-size:13px";
+  document.body.appendChild(setBtn);
+  setBtn.onclick = () => {
+    GM_setValue("notify_setup", "");
+    GM_setValue("tg_token", ""); GM_setValue("tg_chat", ""); GM_setValue("webhook_url", "");
+    setupNotify();
+    alert("通知设置已保存");
+  };
   setTimeout(() => sync(true), 1500);
 })();
