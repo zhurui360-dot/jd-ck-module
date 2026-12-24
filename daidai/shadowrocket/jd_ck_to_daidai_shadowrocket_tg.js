@@ -349,7 +349,7 @@ async function main() {
     // 每次都变，不能因此反复更新面板、生成多条 CK）
     const sameAccount = canonicalPin(last.pt_pin || "") === pin && last.pt_key === f.pt_key;
     if ((last.value === value || sameAccount) && now - (last.time || 0) < COOLDOWN_MS) {
-      if (now - (last.notifyTime || 0) > 10 * 1000) {
+      if (now - (last.notifyTime || 0) > 10 * 60 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
         notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
       }
