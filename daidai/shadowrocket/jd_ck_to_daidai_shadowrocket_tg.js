@@ -204,9 +204,8 @@ function extractAll(headers, body, url) {
 
   // UA 整段保留，ep 就在里面，不要裁剪（JDOOOK README 要求）
   const ua = headerGet(headers, "User-Agent");
-  // 只认京东 App 的请求：微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，
-  // 它的 pt_key 不是 App 登录态，上传会覆盖面板里有效的 App CK
-  if (!ua.startsWith("jdapp;")) return null;
+  // 微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，它的 pt_key 不是 App
+  // 登录态，单独存 JD_WX_COOKIE，绝不覆盖面板里有效的 App CK
   const fields = {
     pt_key: mKey[1].replace(/[,;]+$/, ""),
     pt_pin: mPin[1].replace(/[,;]+$/, ""),
@@ -223,6 +222,8 @@ function extractAll(headers, body, url) {
     area: bodyField(hay, "area"),
     lng: bodyField(hay, "lng") || bodyField(hay, "longitude"),
     lat: bodyField(hay, "lat") || bodyField(hay, "latitude"),
+    unionId: bodyField(body, "unionId") || bodyField(hay, "unionId"),
+    _wx: ua.startsWith("jdapp;") ? "" : "1",
   };
   // area/lng/lat 兜底：从请求体/URL 里按格式直接匹配
   if (!/^\d+_\d+_\d+_\d+$/.test(fields.area || "")) {
@@ -245,6 +246,10 @@ function extractAll(headers, body, url) {
   if (!/^jdd01/.test(fields["wg-sdk-token"] || "")) {
     const m = hay.match(/\b(jdd01[A-Za-z0-9_\-]{95,})\b/);
     if (m) fields["wg-sdk-token"] = m[1];
+  }
+  if (!fields.unionId) {
+    const m = hay.match(/(?:^|[^A-Za-z])unionId\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_\-]{10,64})/);
+    if (m) fields.unionId = m[1];
   }
   // area/lng/lat 还可能在 tttparams（带前缀的 base64 JSON）里
   if (!fields.area || !fields.lng || !fields.lat) {
@@ -302,7 +307,9 @@ async function main() {
   const pin = canonicalPin(f.pt_pin);
   CURRENT_PIN = pin;
   f.pt_pin = pin;
-  const cacheKey = "jd_full_fields_" + pin;
+  const isWx = !!f._wx;
+  const varName = isWx ? "JD_WX_COOKIE" : "JD_COOKIE";
+  const cacheKey = "jd_full_fields_" + pin + (isWx ? "_wx" : "");
   try {
     const cached = JSON.parse(storeRead(cacheKey) || "{}");
     for (const k in cached) {
@@ -330,11 +337,12 @@ async function main() {
   // 拼成 JDOOOK 认的分号格式，只拼抓到的字段
   const order = ["pt_key", "pt_pin", "User-Agent", "uuid", "x-api-eid-token",
     "wg-sdk-token", "d_brand", "d_model", "osVersion", "build", "clientVersion",
-    "area", "lng", "lat"];
+    "area", "lng", "lat", "unionId"];
   const value = order.filter((k) => f[k]).map((k) => k + "=" + f[k]).join(";") + ";";
 
   const missing = [];
-  if (!f["User-Agent"] || !f["User-Agent"].startsWith("jdapp;")) missing.push("UA");
+  if (!isWx && (!f["User-Agent"] || !f["User-Agent"].startsWith("jdapp;"))) missing.push("UA");
+  if (isWx && !f.unionId) missing.push("unionId");
   if (!f.uuid) missing.push("uuid");
   if (!f["x-api-eid-token"]) missing.push("eid_token");
   if (!f["wg-sdk-token"]) missing.push("wg-sdk-token");
@@ -345,16 +353,16 @@ async function main() {
   if (!f.lng || !f.lat) missing.push("lng/lat");
 
   const now = Date.now();
-  const storeKey = STORE_KEY + "_" + pin;
+  const storeKey = STORE_KEY + "_" + pin + (isWx ? "_wx" : "");
   try {
     const last = JSON.parse(storeRead(storeKey) || "{}");
     // 同账号去重：pt_key 没变就不重复上传（UA 里的 ep 时间戳、经纬度
     // 每次都变，不能因此反复更新面板、生成多条 CK）
     const sameAccount = canonicalPin(last.pt_pin || "") === pin && last.pt_key === f.pt_key;
-    if ((last.value === value || sameAccount) && now - (last.time || 0) < COOLDOWN_MS) {
+    if ((last.value === value || sameAccount) && !(f.unionId && !(last.value || "").includes("unionId=")) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 60 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
-        notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
+        notify(isWx ? "♻️ 微信京东 CK 未变化" : "♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
       }
       return;
     }
@@ -362,7 +370,7 @@ async function main() {
 
   // 并发锁：京东一次发很多请求，多个脚本实例同时上传正是重复 CK 的来源。
   // 第一个实例先占锁（同步写、还没发任何请求），20 秒内的其他实例直接跳过。
-  const lockKey = "jd_full_upload_lock_" + pin;
+  const lockKey = "jd_full_upload_lock_" + pin + (isWx ? "_wx" : "");
   const lockAt = Number(storeRead(lockKey) || 0);
   if (now - lockAt < 20 * 1000) return;
   storeWrite(lockKey, String(now));
@@ -382,17 +390,17 @@ async function main() {
   // 返回 true 表示已按 id 更新（不用再走 merge）；查不到条目或接口不通返回 false。
   async function panelCleanup() {
     const listResp = await httpReq("GET",
-      base + "/api/v1/envs?all=true&name=JD_COOKIE", auth, "");
+      base + "/api/v1/envs?all=true&name=" + varName, auth, "");
     if (listResp.status < 200 || listResp.status >= 300) return false;
     const parsed = JSON.parse(listResp.body);
     const rows = Array.isArray(parsed) ? parsed
       : (parsed.data && (parsed.data.list || parsed.data.items || parsed.data)) || [];
     const mine = (Array.isArray(rows) ? rows : []).filter((e) =>
-      e.name === "JD_COOKIE" && canonicalPin(e.remarks || "") === pin);
+      e.name === varName && canonicalPin(e.remarks || "") === pin);
     if (!mine.length) return false;
     const keep = mine[0];
     const putResp = await httpReq("PUT", base + "/api/v1/envs/" + keep.id, auth,
-      JSON.stringify({ name: "JD_COOKIE", value: value, remarks: remarks, enabled: true }));
+      JSON.stringify({ name: varName, value: value, remarks: remarks, enabled: true }));
     if (putResp.status < 200 || putResp.status >= 300) return false;
     for (const dup of mine.slice(1)) {
       try { await httpReq("DELETE", base + "/api/v1/envs/" + dup.id, auth, ""); } catch (e) {}
@@ -408,7 +416,7 @@ async function main() {
       base + "/api/v1/envs/import", auth,
       JSON.stringify({
         mode: "merge",
-        envs: [{ name: "JD_COOKIE", value: value, remarks: remarks, enabled: true }],
+        envs: [{ name: varName, value: value, remarks: remarks, enabled: true }],
       })
     );
     if (upResp.status < 200 || upResp.status >= 300) {
@@ -418,7 +426,7 @@ async function main() {
       await httpPost(base + "/api/v1/envs/import", auth,
         JSON.stringify({
           mode: "merge_value",
-          envs: [{ name: "JD_COOKIE", value: value, remarks: remarks, enabled: true }],
+          envs: [{ name: varName, value: value, remarks: remarks, enabled: true }],
         }));
     } catch (e) {}
     // merge 之后再清一遍：万一刚才并发又建出重复，这里收尾删掉。
@@ -427,7 +435,7 @@ async function main() {
 
 
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now, pushTime: now }));
-  notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：呆呆面板 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + (handled ? "\n🔁 去重：已清理，只保留一条" : "\n🔁 去重：未确认，请看面板是否仍有重复") + "\n🕐 时间：" + nowText());
+  notify(isWx ? "📦 微信京东 CK 已更新" : "✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：呆呆面板 · " + varName + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + (handled ? "\n🔁 去重：已清理，只保留一条" : "\n🔁 去重：未确认，请看面板是否仍有重复") + "\n🕐 时间：" + nowText());
 }
 
 main()
