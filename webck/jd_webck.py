@@ -49,14 +49,17 @@ def print_qr(png_bytes):
         scale = math.gcd(scale, ln)
     n = w // scale
     print("请用京东 App 扫码登录（二维码约 2 分钟有效）：")
-    border = "██" * (n + 2)
-    print(border)
-    for y in range(n):
-        row = "██" + "".join(
-            "  " if px[x * scale + scale // 2, y * scale + scale // 2] < 128 else "██"
-            for x in range(n)) + "██"
+    # 半块字符：上下两个模块拼一个字符，尺寸减半；黑模块为实心
+    def dark(x, y):
+        if x < 0 or y < 0 or x >= n or y >= n:
+            return False
+        return px[x * scale + scale // 2, y * scale + scale // 2] < 128
+    for y in range(-1, n + 1, 2):
+        row = ""
+        for x in range(-1, n + 1):
+            top, bot = dark(x, y), dark(x, y + 1)
+            row += "█" if top and bot else "▀" if top else "▄" if bot else " "
         print(row)
-    print(border)
     return True
 
 
