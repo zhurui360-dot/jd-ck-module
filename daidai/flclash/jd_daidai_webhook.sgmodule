@@ -4,7 +4,7 @@
 #!arguments-desc=Fill Daidai panel_url/app_key/app_secret and webhook_url. Webhook receives POST JSON {title, content, text}. Stored only on this device.
 
 [Script]
-jd_full_upload = type=http-request, pattern=^https://[^/]+\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_ck_to_daidai_webhook.js, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&webhook_url={{{webhook_url}}}
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_ck_to_daidai_webhook.js, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&webhook_url={{{webhook_url}}}
 
 [MITM]
-hostname = %APPEND% *.jd.com
+hostname = %APPEND% api.m.jd.com
