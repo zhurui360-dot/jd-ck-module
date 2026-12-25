@@ -139,7 +139,7 @@ BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再�
 
 1. FlClash 更新到带 MITM 功能的版本（v0.9.6+）。
 2. 工具 → MITM → 证书：生成 CA 证书并安装；安卓需 root 把 CA 移入系统证书存储（Magisk 证书模块），京东 App 才会信任。
-3. MITM 主机名只填 `api.m.jd.com`；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
+3. MITM 主机名填 `api.m.jd.com` 和 `qiwei-front.jdl.com` 两个（后者是快递小哥 unionId 用的）；选项建议：阻止 QUIC 开、HTTP/2 开、跳过服务器证书验证关。
 4. 工具 → MITM → 模块：粘贴订阅地址导入，启用模块，出口选 DIRECT。
 5. 打开模块设置填写面板和通知信息（只保存在手机本地，不要把密钥发给任何人）。
 6. 开启 FlClash 连接和 MITM，打开京东 App，进「种豆得豆」页面逛一下（全参数要在种豆得豆里才能抓全，只开「我的」可能缺字段），收到「✅ 京东 CK 已更新」通知即完成，去面板确认 `JD_COOKIE` 更新时间。
@@ -172,7 +172,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
    - 生成后点「安装证书」，按提示允许下载描述文件。
    - 打开 iOS「设置」，顶部会出现「已下载描述文件」，点进去安装；没有的话去「设置 → 通用 → VPN 与设备管理」里找刚下载的描述文件安装。
    - 再到「设置 → 通用 → 关于本机 → 证书信任设置」，把 Shadowrocket 证书的信任开关打开。这一步不做，解密不生效。
-6. 回到小火箭，配置详情 → HTTPS 解密，打开开关；MITM 主机名里应包含 `api.m.jd.com`（模块已带，没有就手动加）。
+6. 回到小火箭，配置详情 → HTTPS 解密，打开开关；MITM 主机名里应包含 `api.m.jd.com` 和 `qiwei-front.jdl.com`（模块已带，没有就手动加）。
 7. 打开小火箭连接开关，打开京东 App，进「种豆得豆」页面逛一下（全参数要在种豆得豆里才能抓全）。
 8. 去面板看 `JD_COOKIE` 的更新时间和备注（备注是京东账号），更新了就是成功；同账号只会保留一条。
 
@@ -181,7 +181,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 - 面板没更新：先看小火箭日志里有没有 jd_full_upload 的报错；没有日志多半是 HTTPS 解密没开或证书没信任。
 - 提示配置未填：argument 里的占位符没改，或 `&` 被删了。
 - 上传失败：检查面板地址手机能不能访问、密钥对不对、应用有没有勾 envs 权限。
-- 京东打不开：证书信任没打开，或 MITM 主机名填了 `*.jd.com`，只留 `api.m.jd.com`。
+- 京东打不开：证书信任没打开，或 MITM 主机名填了 `*.jd.com`，只留 `api.m.jd.com` 和 `qiwei-front.jdl.com`。
 
 方式二：单脚本模式（自己往配置文件里加）
 
@@ -189,7 +189,7 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 ## [Surge](https://nssurge.com/) / [Loon](https://nsloon.app/)
 
-导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
+导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com 和 qiwei-front.jdl.com → 打开京东 App 测试。
 
 ## [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
