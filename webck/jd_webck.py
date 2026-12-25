@@ -157,11 +157,21 @@ def qr_login():
         print("二维码过期或未确认，重新运行脚本再扫")
         return None, None
     v = s.get("https://passport.jd.com/uc/qrCodeTicketValidation",
-              params={"t": ticket, "ReturnUrl": "https://www.jd.com/", "callback": "jsonp"},
+              params={"t": ticket, "ReturnUrl": "https://union.jd.com/index", "callback": "jsonp"},
+              headers={"Referer": "https://passport.jd.com/uc/login?ltype=logout"},
               timeout=20)
-    jar = s.cookies.get_dict()
+    print("换取登录态响应：", v.status_code, v.text[:200])
+    jar = {}
+    for resp in list(v.history) + [v]:
+        for c in resp.cookies:
+            jar[c.name] = c.value
+    jar.update(s.cookies.get_dict())
     # 再访问首页补齐 thor 等字段
-    s.get("https://www.jd.com/", timeout=20)
+    for url in ("https://www.jd.com/", "https://home.jd.com/"):
+        resp = s.get(url, timeout=20)
+        for r2 in list(resp.history) + [resp]:
+            for c in r2.cookies:
+                jar[c.name] = c.value
     jar.update(s.cookies.get_dict())
     if "thor" not in jar:
         print("登录成功但没拿到 thor，拿到的字段：", list(jar))
