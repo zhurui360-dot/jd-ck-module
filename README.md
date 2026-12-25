@@ -17,7 +17,7 @@
 
 ---
 
-# 一、[呆呆面板](https://github.com/linzixuanzz/daidai-panel)
+# 一、呆呆面板
 
 面板配置：呆呆 Open API 建应用，勾选 envs 权限，拿到 app_key / app_secret。
 
