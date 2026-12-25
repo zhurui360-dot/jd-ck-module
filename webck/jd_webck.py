@@ -48,13 +48,8 @@ def print_qr(png_bytes):
     for _, ln in runs:
         scale = math.gcd(scale, ln)
     n = w // scale
-    print("请用京东 App 扫码登录（二维码约 2 分钟有效）。日志点右上角 MD 切换可看图片版：")
-    import base64
-    big = img.resize((w * 4, h * 4), Image.NEAREST)
-    buf = io.BytesIO()
-    big.save(buf, format="PNG")
-    print("![京东扫码登录](data:image/png;base64," + base64.b64encode(buf.getvalue()).decode() + ")")
-    # 四象限块：2x2 模块拼一个字符，抵消日志字体行高，扫码不变形
+    print("请用京东 App 扫码登录（二维码约 2 分钟有效）：")
+    # 四象限块 2x2 模块拼一字符，每字符横向重复两次抵消面板字体拉伸
     def dark(x, y):
         if x < 0 or y < 0 or x >= n or y >= n:
             return False
@@ -66,7 +61,8 @@ def print_qr(png_bytes):
     for y in range(-2, n + 2, 2):
         row = ""
         for x in range(-2, n + 2, 2):
-            row += quad[(dark(x,y),dark(x+1,y),dark(x,y+1),dark(x+1,y+1))]
+            c = quad[(dark(x,y),dark(x+1,y),dark(x,y+1),dark(x+1,y+1))]
+            row += c + c
         print(row)
     return True
 
