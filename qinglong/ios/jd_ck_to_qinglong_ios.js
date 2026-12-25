@@ -179,7 +179,7 @@ function extractAll(headers, body, url) {
   // UA 整段保留，ep 就在里面，不要裁剪（JDOOOK README 要求）
   const ua = headerGet(headers, "User-Agent");
   // 微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，它的 pt_key 不是 App
-  // 登录态，单独存 JD_WX_COOKIE，绝不覆盖面板里有效的 App CK
+  // 登录态，只取 unionId 写 KDXG_UNIONID，绝不覆盖面板里有效的 App CK
   const fields = {
     pt_key: mKey[1].replace(/[,;]+$/, ""),
     pt_pin: mPin[1].replace(/[,;]+$/, ""),
@@ -282,7 +282,7 @@ async function main() {
   CURRENT_PIN = pin;
   f.pt_pin = pin;
   const isWx = !!f._wx;
-  const varName = isWx ? "JD_WX_COOKIE" : "JD_COOKIE";
+  const varName = isWx ? "KDXG_UNIONID" : "JD_COOKIE";
   const cacheKey = "jd_full_fields_" + pin + (isWx ? "_wx" : "");
   try {
     const cached = JSON.parse(storeRead(cacheKey) || "{}");
@@ -312,7 +312,9 @@ async function main() {
   const order = ["pt_key", "pt_pin", "User-Agent", "uuid", "x-api-eid-token",
     "wg-sdk-token", "d_brand", "d_model", "osVersion", "build", "clientVersion",
     "area", "lng", "lat", "unionId"];
-  const value = order.filter((k) => f[k]).map((k) => k + "=" + f[k]).join(";") + ";";
+  if (isWx && !f.unionId) return;
+  const value = isWx ? pin + "=" + f.unionId
+    : order.filter((k) => f[k]).map((k) => k + "=" + f[k]).join(";") + ";";
 
   const missing = [];
   if (!isWx && (!f["User-Agent"] || !f["User-Agent"].startsWith("jdapp;"))) missing.push("UA");
