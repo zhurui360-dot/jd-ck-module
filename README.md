@@ -2,6 +2,25 @@
 
 打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。只上传 UA 以 jdapp 开头的京东 App 请求存 JD_COOKIE，微信小程序（MicroMessenger UA）的 CK 被过滤、不会覆盖 App CK。快递小哥 unionId：微信打开京东快递小哥进抽奖页点签到，脚本抓 qiwei-front.jdl.com 的 /jingxiaoge/lottery/signIn 或 join 请求体里的 unionId（shareUnionId 不取）先缓存并通知，30 分钟内打开京东 App 自动写入 KDXG_UNIONID（pt_pin=unionId，多账号合并一条）。
 
+## 用到的工具（下载地址）
+
+| 工具 | 平台 | 下载 / GitHub |
+| --- | --- | --- |
+| FlClash | 安卓 / Windows / macOS / Linux | GitHub：https://github.com/concord-net/FlClash ，下载：https://github.com/concord-net/FlClash/releases/latest （安卓选 android-arm64.apk） |
+| Shadowrocket（小火箭） | iOS | App Store（非大陆区）：https://apps.apple.com/us/app/shadowrocket/id932747118 |
+| Surge | iOS / macOS | 官网：https://nssurge.com/ ，App Store：https://apps.apple.com/us/app/id1442620678 |
+| Loon | iOS | 官网：https://nsloon.app/ ，手册：https://loon0x00.github.io/LoonManual/ ，App Store 非大陆区搜 Loon |
+| Quantumult X | iOS | 官网：https://quantumult.app/x ，App Store：https://apps.apple.com/us/app/id1443988620 |
+| Tampermonkey（油猴） | 浏览器扩展 | 官网：https://www.tampermonkey.net/ |
+| Kiwi Browser | 安卓 | GitHub：https://github.com/kiwibrowser/src.next/releases |
+| 狐猴浏览器（Lemur） | 安卓 | 官网：https://lemurbrowser.com/app/zh/ |
+| 呆呆面板 | 服务器 / NAS | GitHub：https://github.com/linzixuanzz/daidai-panel ，下载：https://github.com/linzixuanzz/daidai-panel/releases |
+| 青龙面板 | 服务器 / NAS | GitHub：https://github.com/whyour/qinglong ，文档：https://qinglong.online |
+| JDOOOK 脚本库 | 面板订阅 | GitHub：https://github.com/addasx233/JDOOOK |
+
+iOS 代理工具在中国大陆区 App Store 没有，需用非大陆区 Apple ID 下载；别用共享账号、别装破解版。
+
+
 功能：
 
 - 同账号只保留一条，自动去重清理
