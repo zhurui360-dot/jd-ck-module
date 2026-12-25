@@ -301,7 +301,27 @@ async function main() {
   const headers = $request.headers || {};
   const body = typeof $request.body === "string" ? $request.body : "";
   let f = extractAll(headers, body, $request.url || "");
-  if (!f) return;
+  if (!f) {
+    // 京东小哥小程序后端 qiwei-front.jdl.com：请求可能没 pt_key，只抓 unionId 缓存，
+    // 下一次京东 App/微信抓到账号时合并写 KDXG_UNIONID（30 分钟内有效）
+    let hay = body + "&" + ($request.url || "");
+    try { hay = decodeURIComponent(hay); } catch (e) {}
+    const m = hay.match(/(?:^|[^A-Za-z])unionId\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_\-]{10,64})/);
+    if (m) {
+      let prev = {};
+      try { prev = JSON.parse(storeRead("jd_pending_unionid") || "{}"); } catch (e) {}
+      if (prev.value !== m[1]) {
+        storeWrite("jd_pending_unionid", JSON.stringify({ value: m[1], time: Date.now() }));
+        notify("📦 unionId 已抓到", "💡 说明：已缓存，请在 30 分钟内打开京东 App，自动写入 KDXG_UNIONID\n🕐 时间：" + nowText());
+      }
+    }
+    return;
+  }
+  try {
+    const pending = JSON.parse(storeRead("jd_pending_unionid") || "{}");
+    if (!f.unionId && pending.value && Date.now() - (pending.time || 0) < 30 * 60 * 1000) f.unionId = pending.value;
+    if (f.unionId) storeWrite("jd_pending_unionid", "{}");
+  } catch (e) {}
 
   // 跨请求合并字段：单个请求常缺 eid/wg/area/lng/lat，
   // 用同账号之前抓到的字段补齐，拼成标准全参数串
