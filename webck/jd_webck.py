@@ -76,19 +76,19 @@ def keepalive(cookie_str):
     changed = []
     s = requests.Session()
     s.headers.update({"User-Agent": UA})
+    # 严格校验：用户信息接口能返回 pin 才算有效（www 首页未登录也返回 200，不能作数）
     valid = False
-    for url in ("https://home.jd.com/", "https://www.jd.com/"):
-        r = s.get(url, headers={"Cookie": cookie_str}, timeout=20, allow_redirects=False)
-        for c in r.cookies:
-            if jar.get(c.name) != c.value:
-                jar[c.name] = c.value
-                changed.append(c.name)
-        loc = r.headers.get("Location", "")
-        if "passport.jd.com" in loc or "login" in loc:
-            valid = False
-            break
-        if r.status_code == 200:
-            valid = True
+    r = s.get("https://passport.jd.com/user/petName/getUserInfoForMiniJd.action?callback=x",
+              headers={"Cookie": cookie_str}, timeout=20, allow_redirects=False)
+    if r.status_code == 200 and '"pin"' in r.text:
+        valid = True
+    if valid:
+        for url in ("https://home.jd.com/", "https://www.jd.com/"):
+            r = s.get(url, headers={"Cookie": cookie_str}, timeout=20, allow_redirects=False)
+            for c in r.cookies:
+                if jar.get(c.name) != c.value:
+                    jar[c.name] = c.value
+                    changed.append(c.name)
     return valid, "; ".join(f"{k}={v}" for k, v in jar.items()) + ";", changed
 
 
