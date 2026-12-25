@@ -1,6 +1,6 @@
 # 京东 CK 上传模块
 
-打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat / unionId），上传到面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。其中 unionId 是微信 unionId（不是 shareUnionId），给快递小哥用，不一定每次打开京东都有，进相关活动页更容易抓到；抓到后自动拼进全参数串，通知里会标缺不缺。
+打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat / unionId），上传到面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。其中 unionId 是微信 unionId（不是 shareUnionId），给快递小哥用。微信抓取模式：模块解密 *.jd.com，打开微信快递小哥小程序时抓只有 unionId 的请求先缓存并通知「📦 微信 unionId 已抓到」，30 分钟内用微信绑定的京东账号打开京东 App，自动合并进全参数串；通知里会标缺不缺。
 
 功能：
 

@@ -299,7 +299,30 @@ async function main() {
   const headers = $request.headers || {};
   const body = typeof $request.body === "string" ? $request.body : "";
   let f = extractAll(headers, body, $request.url || "");
-  if (!f) return;
+  if (!f) {
+    // 微信模式：微信快递小哥等小程序请求没有 pt_key，只抓 unionId 先缓存，
+    // 下一次京东 App 抓取时合并进那个账号（30 分钟内有效）
+    let hay = body + "&" + ($request.url || "");
+    try { hay = decodeURIComponent(hay); } catch (e) {}
+    const m = hay.match(/(?:^|[^A-Za-z])unionId\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_\-]{10,64})/);
+    if (m) {
+      let prev = {};
+      try { prev = JSON.parse(storeRead("jd_pending_unionid") || "{}"); } catch (e) {}
+      if (prev.value !== m[1]) {
+        storeWrite("jd_pending_unionid", JSON.stringify({ value: m[1], time: Date.now() }));
+        notify("📦 微信 unionId 已抓到", "💡 说明：已缓存，请在 30 分钟内用微信绑定的京东账号打开京东 App，自动合并进全参数串\n🕐 时间：" + nowText());
+      }
+    }
+    return;
+  }
+  // 合并微信模式缓存的 unionId
+  try {
+    const pending = JSON.parse(storeRead("jd_pending_unionid") || "{}");
+    if (!f.unionId && pending.value && Date.now() - (pending.time || 0) < 30 * 60 * 1000) {
+      f.unionId = pending.value;
+    }
+    if (f.unionId) storeWrite("jd_pending_unionid", "{}");
+  } catch (e) {}
 
   // 跨请求合并字段：单个请求常缺 eid/wg/area/lng/lat，
   // 用同账号之前抓到的字段补齐，拼成标准全参数串
