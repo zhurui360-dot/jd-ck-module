@@ -301,7 +301,11 @@ async function main() {
     let hay = body + "&" + ($request.url || "");
     try { hay = decodeURIComponent(hay); } catch (e) {}
     const m = hay.match(/(?:^|[^A-Za-z])unionId\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_\-]{10,64})/);
-    if (m) {
+    // qiwei 抓包 Cookie 里有 pt_pin 时直接对号入座，不用缓存等合并
+    const pinM = (headerGet(headers, "Cookie") + "&" + hay).match(/pt_pin=([^;&\s"]+)/);
+    if (m && pinM && /\/jingxiaoge\/lottery\/(signIn|join)/.test($request.url || "")) {
+      f = { pt_key: "", pt_pin: pinM[1], "User-Agent": headerGet(headers, "User-Agent"), unionId: m[1], _wx: "1" };
+    } else if (m) {
       let prev = {};
       try { prev = JSON.parse(storeRead("jd_pending_unionid") || "{}"); } catch (e) {}
       if (prev.value !== m[1]) {
@@ -309,7 +313,7 @@ async function main() {
         notify("📦 unionId 已抓到", "💡 说明：已缓存，请在 30 分钟内打开京东 App，自动写入 KDXG_UNIONID\n🕐 时间：" + nowText());
       }
     }
-    return;
+    if (!f) return;
   }
   try {
     const pending = JSON.parse(storeRead("jd_pending_unionid") || "{}");
