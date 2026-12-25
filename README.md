@@ -21,7 +21,7 @@
 
 面板配置：呆呆 Open API 建应用，勾选 envs 权限，拿到 app_key / app_secret。
 
-## 呆呆面板 · FlClash（带推送通知）
+## 呆呆面板 · [FlClash](https://github.com/concord-net/FlClash/releases/latest)（带推送通知）
 
 - 京东CK·呆呆·TG
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_daidai_tg.sgmodule`
@@ -32,7 +32,7 @@
 
 模块设置填：`panel_url`、`app_key`、`app_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
 
-## 呆呆面板 · 小火箭 Shadowrocket
+## 呆呆面板 · [小火箭 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118)
 
 - 京东CK·呆呆·小火箭
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_daidai_shadowrocket.sgmodule`
@@ -47,7 +47,7 @@
 
 导入后编辑模块 argument：`panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
 
-## 呆呆面板 · Surge / Loon
+## 呆呆面板 · [Surge](https://nssurge.com/) / [Loon](https://nsloon.app/)
 
 - 京东CK·呆呆·iOS
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_daidai_ios.sgmodule`
@@ -60,7 +60,7 @@
 
 模块设置填：`panel_url`、`app_key`、`app_secret`，通知版再填对应通知项。
 
-## 呆呆面板 · Quantumult X
+## 呆呆面板 · [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
 - 京东CK·呆呆·QX
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/quantumultx/jd_daidai_qx.conf`
@@ -75,11 +75,11 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 
 ---
 
-# 二、[青龙面板](https://github.com/whyour/qinglong)
+# 二、青龙面板
 
 面板配置：青龙系统设置 → 应用设置建应用，勾选 envs 权限，拿到 client_id / client_secret。
 
-## 青龙面板 · FlClash（带推送通知）
+## 青龙面板 · [FlClash](https://github.com/concord-net/FlClash/releases/latest)（带推送通知）
 
 - 京东CK·青龙·TG
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/flclash/jd_qinglong_tg.sgmodule`
@@ -90,7 +90,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 
 模块设置填：`ql_url`、`client_id`、`client_secret`，再填对应通知项（tg_token/tg_chat、pushplus_token/pushplus_channel、webhook_url）。
 
-## 青龙面板 · 小火箭 Shadowrocket
+## 青龙面板 · [小火箭 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118)
 
 - 京东CK·青龙·小火箭
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/shadowrocket/jd_qinglong_shadowrocket.sgmodule`
@@ -105,7 +105,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 
 导入后编辑模块 argument：`ql_url=http://你的面板IP:5700&client_id=xxx&client_secret=xxx`，通知版再加对应项：TG 加 `&tg_token=xxx&tg_chat=xxx`，PushPlus 加 `&pushplus_token=xxx&pushplus_channel=qq`，Webhook 加 `&webhook_url=https://你的webhook地址`（地址带 & 写成 %26）。
 
-## 青龙面板 · Surge / Loon
+## 青龙面板 · [Surge](https://nssurge.com/) / [Loon](https://nsloon.app/)
 
 - 京东CK·青龙·iOS
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/ios/jd_qinglong_ios.sgmodule`
@@ -118,7 +118,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 
 模块设置填：`ql_url`、`client_id`、`client_secret`，通知版再填对应通知项。
 
-## 青龙面板 · Quantumult X
+## 青龙面板 · [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
 - 京东CK·青龙·QX
   `https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/qinglong/quantumultx/jd_qinglong_qx.conf`
