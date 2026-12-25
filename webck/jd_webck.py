@@ -30,12 +30,12 @@ def keepalive(cookie_str):
     changed = []
     s = requests.Session()
     s.headers.update({"User-Agent": UA})
-    # 严格校验：用户信息接口能返回 pin 才算有效（www 首页未登录也返回 200）
-    r = s.get("https://passport.jd.com/user/petName/getUserInfoForMiniJd.action?callback=x",
-              headers={"Cookie": cookie_str}, timeout=20, allow_redirects=False)
-    valid = r.status_code == 200 and '"pin"' in r.text
+    # 网页 CK 校验：home.jd.com 未登录会 302 跳 passport 登录页，200 才是登录态
+    r = s.get("https://home.jd.com/", headers={"Cookie": cookie_str},
+              timeout=20, allow_redirects=False)
+    valid = r.status_code == 200
     if not valid:
-        print("校验响应：", r.status_code, r.text[:150])
+        print("校验响应：", r.status_code, r.headers.get("Location", "")[:100])
     if valid:
         for url in ("https://home.jd.com/", "https://www.jd.com/"):
             resp = s.get(url, headers={"Cookie": cookie_str}, timeout=20, allow_redirects=False)
