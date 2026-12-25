@@ -205,9 +205,6 @@ function extractAll(headers, body, url) {
 
   // UA 整段保留，ep 就在里面，不要裁剪（JDOOOK README 要求）
   const ua = headerGet(headers, "User-Agent");
-  // 只认京东 App 的请求：微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，
-  // 它的 pt_key 不是 App 登录态，上传会覆盖面板里有效的 App CK
-  if (!ua.startsWith("jdapp;")) return null;
   const fields = {
     pt_key: mKey[1].replace(/[,;]+$/, ""),
     pt_pin: mPin[1].replace(/[,;]+$/, ""),
