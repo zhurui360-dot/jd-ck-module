@@ -460,7 +460,7 @@ async function main() {
   }
 
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now }));
-  notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：青龙面板 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + (f.unionId ? "\n📦 unionId：已抓到，已写 KDXG_UNIONID" : "") + "\n🕐 时间：" + nowText());
+  notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：青龙面板 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + "\n🕐 时间：" + nowText());
 }
 
 main()
