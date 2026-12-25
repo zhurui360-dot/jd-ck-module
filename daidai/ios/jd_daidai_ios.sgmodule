@@ -4,7 +4,7 @@
 #!arguments-desc=Fill Daidai panel_url/app_key/app_secret. Stored only on this device.
 
 [Script]
-jd_full_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios.js, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios.js, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com
+hostname = %APPEND% api.m.jd.com

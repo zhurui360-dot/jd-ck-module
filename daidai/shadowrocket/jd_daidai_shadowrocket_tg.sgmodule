@@ -2,7 +2,7 @@
 #!desc=导入后编辑本模块，把 argument 里的面板和通知信息改成你自己的。
 
 [Script]
-jd_full_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_ck_to_daidai_shadowrocket_tg.js, argument=panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&tg_token=xxx&tg_chat=xxx
+jd_full_upload = type=http-request, pattern=^https://api\.m\.jd\.com/, requires-body=true, max-size=1048576, timeout=15, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/shadowrocket/jd_ck_to_daidai_shadowrocket_tg.js, argument=panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx&tg_token=xxx&tg_chat=xxx
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com
+hostname = %APPEND% api.m.jd.com
