@@ -429,6 +429,33 @@ async function main() {
   }
 
 
+
+  // 抓到 unionId 时同步写 JDOOOK 认的 KDXG_UNIONID（pt_pin=unionId，多账号合并一条）
+  if (f.unionId) {
+    try {
+      const kResp = await httpReq("GET", base + "/api/v1/envs?all=true&name=KDXG_UNIONID", auth, "");
+      const kParsed = JSON.parse(kResp.body);
+      const kRows = (Array.isArray(kParsed) ? kParsed : (kParsed.data && (kParsed.data.list || kParsed.data.items || kParsed.data)) || [])
+        .filter((e) => e.name === "KDXG_UNIONID");
+      const pairs = {};
+      for (const e of kRows) for (const seg of String(e.value || "").split(/[&\n]/)) {
+        const i = seg.indexOf("="); if (i > 0) pairs[canonicalPin(seg.slice(0, i))] = seg.slice(i + 1);
+      }
+      pairs[pin] = f.unionId;
+      const kValue = Object.keys(pairs).map((k) => k + "=" + pairs[k]).join("&");
+      if (kRows.length) {
+        await httpReq("PUT", base + "/api/v1/envs/" + kRows[0].id, auth,
+          JSON.stringify({ name: "KDXG_UNIONID", value: kValue, remarks: "多账号", enabled: true }));
+        for (const dup of kRows.slice(1)) {
+          try { await httpReq("DELETE", base + "/api/v1/envs/" + dup.id, auth, ""); } catch (e) {}
+        }
+      } else {
+        await httpPost(base + "/api/v1/envs/import", auth,
+          JSON.stringify({ mode: "merge", envs: [{ name: "KDXG_UNIONID", value: kValue, remarks: "多账号", enabled: true }] }));
+      }
+    } catch (e) {}
+  }
+
   storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now, pushTime: now }));
   notify(isWx ? "📦 微信京东 CK 已更新" : "✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：呆呆面板 · " + varName + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + (handled ? "\n🔁 去重：已清理，只保留一条" : "\n🔁 去重：未确认，请看面板是否仍有重复") + "\n🕐 时间：" + nowText());
 }

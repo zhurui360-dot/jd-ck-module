@@ -1,6 +1,6 @@
 # 京东 CK 上传模块
 
-打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。UA 以 jdapp 开头的京东 App 请求存 JD_COOKIE；微信小程序（MicroMessenger UA）的请求单独存 JD_WX_COOKIE，不会覆盖 App CK，请求里带 unionId 时一并拼进串里，通知标题为「📦 微信京东 CK 已更新」并标缺不缺 unionId。
+打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。UA 以 jdapp 开头的京东 App 请求存 JD_COOKIE；微信小程序（MicroMessenger UA）的请求单独存 JD_WX_COOKIE，不会覆盖 App CK，请求里带 unionId 时一并拼进串里，并同步写 JDOOOK 认的 KDXG_UNIONID（pt_pin=unionId，多账号合并一条），快递小哥可直接跑；通知标题为「📦 微信京东 CK 已更新」并标缺不缺 unionId。
 
 功能：
 
