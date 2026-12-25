@@ -194,7 +194,6 @@ function extractAll(headers, body, url) {
     area: bodyField(hay, "area"),
     lng: bodyField(hay, "lng") || bodyField(hay, "longitude"),
     lat: bodyField(hay, "lat") || bodyField(hay, "latitude"),
-    unionId: bodyField(body, "unionId") || bodyField(hay, "unionId"),
   };
   // area/lng/lat 兜底：从请求体/URL 里按格式直接匹配
   if (!/^\d+_\d+_\d+_\d+$/.test(fields.area || "")) {
@@ -217,12 +216,6 @@ function extractAll(headers, body, url) {
   if (!/^jdd01/.test(fields["wg-sdk-token"] || "")) {
     const m = hay.match(/\b(jdd01[A-Za-z0-9_\-]{95,})\b/);
     if (m) fields["wg-sdk-token"] = m[1];
-  }
-  // unionId（快递小哥用，微信 unionId，不是 shareUnionId）兜底：
-  // 可能在嵌套转义 JSON 里，前置字母排除 shareUnionId
-  if (!fields.unionId) {
-    const m = hay.match(/(?:^|[^A-Za-z])unionId\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_\-]{10,64})/);
-    if (m) fields.unionId = m[1];
   }
   // area/lng/lat 还可能在 tttparams（带前缀的 base64 JSON）里
   if (!fields.area || !fields.lng || !fields.lat) {
@@ -308,7 +301,7 @@ async function main() {
   // 拼成 JDOOOK 认的分号格式，只拼抓到的字段
   const order = ["pt_key", "pt_pin", "User-Agent", "uuid", "x-api-eid-token",
     "wg-sdk-token", "d_brand", "d_model", "osVersion", "build", "clientVersion",
-    "area", "lng", "lat", "unionId"];
+    "area", "lng", "lat"];
   const value = order.filter((k) => f[k]).map((k) => k + "=" + f[k]).join(";") + ";";
 
   const missing = [];
@@ -321,7 +314,6 @@ async function main() {
   if (!f.osVersion) missing.push("osVersion");
   if (!f.area) missing.push("area");
   if (!f.lng || !f.lat) missing.push("lng/lat");
-  if (!f.unionId) missing.push("unionId(快递小哥)");
 
   const now = Date.now();
   const storeKey = STORE_KEY + "_" + pin;
@@ -330,7 +322,7 @@ async function main() {
     // 同账号去重：pt_key 没变就不重复上传（UA 里的 ep 时间戳、经纬度
     // 每次都变，不能因此反复更新面板、生成多条 CK）
     const sameAccount = canonicalPin(last.pt_pin || "") === pin && last.pt_key === f.pt_key;
-    if ((last.value === value || sameAccount) && !(f.unionId && !(last.value || "").includes("unionId=")) && now - (last.time || 0) < COOLDOWN_MS) {
+    if ((last.value === value || sameAccount) && now - (last.time || 0) < COOLDOWN_MS) {
       if (now - (last.notifyTime || 0) > 10 * 60 * 1000) {
         storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
         notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
