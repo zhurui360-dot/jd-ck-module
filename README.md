@@ -1,6 +1,6 @@
 # 京东 CK 上传模块
 
-打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到面板的 `JD_COOKIE` 环境变量，适用于 JDOOOK 等需要全参数的脚本库。只上传 UA 以 jdapp 开头的京东 App 请求存 JD_COOKIE，微信小程序（MicroMessenger UA）的 CK 被过滤、不会覆盖 App CK。快递小哥 unionId：微信打开京东快递小哥进抽奖页点签到，脚本抓 qiwei-front.jdl.com 的 /jingxiaoge/lottery/signIn 或 join 请求体里的 unionId（shareUnionId 不取）先缓存并通知，30 分钟内打开京东 App 自动写入 KDXG_UNIONID（pt_pin=unionId，多账号合并一条）。
+打开京东 App 时自动抓取全参数（pt_key / pt_pin / User-Agent / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），上传到面板的 `JD_COOKIE` 环境变量，适用于 [JDOOOK](https://github.com/addasx233/JDOOOK) 等需要全参数的脚本库。只上传 UA 以 jdapp 开头的京东 App 请求存 JD_COOKIE，微信小程序（MicroMessenger UA）的 CK 被过滤、不会覆盖 App CK。快递小哥 unionId：微信打开京东快递小哥进抽奖页点签到，脚本抓 qiwei-front.jdl.com 的 /jingxiaoge/lottery/signIn 或 join 请求体里的 unionId（shareUnionId 不取）先缓存并通知，30 分钟内打开京东 App 自动写入 KDXG_UNIONID（pt_pin=unionId，多账号合并一条）。
 
 ## 用到的工具（下载地址）
 
@@ -34,7 +34,7 @@ iOS 代理工具在中国大陆区 App Store 没有，需用非大陆区 Apple I
 
 ---
 
-# 一、呆呆面板
+# 一、[呆呆面板](https://github.com/linzixuanzz/daidai-panel)
 
 面板配置：呆呆 Open API 建应用，勾选 envs 权限，拿到 app_key / app_secret。
 
@@ -92,7 +92,7 @@ BoxJS 键名：`jd_panel_url`、`jd_app_key`、`jd_app_secret`，通知版再加
 
 ---
 
-# 二、青龙面板
+# 二、[青龙面板](https://github.com/whyour/qinglong)
 
 面板配置：青龙系统设置 → 应用设置建应用，勾选 envs 权限，拿到 client_id / client_secret。
 
@@ -152,7 +152,7 @@ BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再�
 
 # 三、客户端使用说明
 
-## FlClash
+## [FlClash](https://github.com/concord-net/FlClash/releases/latest)（点链接下载，安卓选 android-arm64.apk）
 
 1. FlClash 更新到带 MITM 功能的版本（v0.9.6+）。
 2. 工具 → MITM → 证书：生成 CA 证书并安装；安卓需 root 把 CA 移入系统证书存储（Magisk 证书模块），京东 App 才会信任。
@@ -174,7 +174,7 @@ BoxJS 键名：`jd_ql_url`、`jd_client_id`、`jd_client_secret`，通知版再�
 
 PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发一条消息激活；每推送 10 条或每 24 小时需再主动对话一次，通知频繁时不如 QQ 渠道省事。
 
-## 小火箭 Shadowrocket 详细教程
+## [小火箭 Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118) 详细教程（非大陆区 App Store 下载）
 
 小火箭没有模块设置界面，面板信息要写在模块的 argument 里，导入后编辑一次即可。
 
@@ -204,11 +204,11 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 把配置片段里的 [Script] 和 [MITM] 两段合并进配置文件（已有同名段落就把内容加进去，不要重复建段），argument 改成自己的面板信息，证书和 HTTPS 解密步骤同上。效果和模块版一样，更新脚本需自己改配置。
 
-## Surge / Loon
+## [Surge](https://nssurge.com/) / [Loon](https://nsloon.app/)
 
 导入订阅地址 → 模块设置里填面板三项 → 生成并安装 CA 证书，在 iOS「设置 → 通用 → 关于本机 → 证书信任设置」打开信任 → 当前配置开启 HTTPS 解密，MITM 主机名包含 api.m.jd.com → 打开京东 App 测试。
 
-## Quantumult X
+## [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
 配置 → 重写 → 引用资源，粘贴订阅地址导入 → 开启重写和 MitM，安装并信任 CA 证书 → 面板配置写在 BoxJS → 打开京东 App 测试。
 
@@ -245,7 +245,7 @@ unionId 在微信京东快递小哥小程序里，京东 App 里没有，所以�
 
 安装地址：`https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/webck/jd_webck.user.js`
 
-1. 安卓用 Kiwi Browser 或狐猴浏览器装 Tampermonkey 扩展，iPhone 用 Safari 的 Userscripts 扩展。
+1. 安卓用 [Kiwi Browser](https://github.com/kiwibrowser/src.next/releases) 或[狐猴浏览器](https://lemurbrowser.com/app/zh/)装 [Tampermonkey](https://www.tampermonkey.net/) 扩展，iPhone 用 Safari 的 Userscripts 扩展。
 2. 打开安装地址，点安装。Tampermonkey 设置里配置模式改「高级」，「允许脚本访问 Cookie」改成「全部」，不然读不到 HttpOnly 的 thor。
 3. 打开 www.jd.com 登录京东，点页面右下角「同步网页CK」按钮。
 4. 第一次依次填面板类型（daidai 或 qinglong）、面板地址、app_key/client_id、app_secret/client_secret，填完记住，密钥只存在浏览器本地。
