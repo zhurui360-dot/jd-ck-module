@@ -34,6 +34,8 @@ def keepalive(cookie_str):
     r = s.get("https://passport.jd.com/user/petName/getUserInfoForMiniJd.action?callback=x",
               headers={"Cookie": cookie_str}, timeout=20, allow_redirects=False)
     valid = r.status_code == 200 and '"pin"' in r.text
+    if not valid:
+        print("校验响应：", r.status_code, r.text[:150])
     if valid:
         for url in ("https://home.jd.com/", "https://www.jd.com/"):
             resp = s.get(url, headers={"Cookie": cookie_str}, timeout=20, allow_redirects=False)
