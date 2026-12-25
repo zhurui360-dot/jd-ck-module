@@ -157,7 +157,7 @@ def qr_login():
         print("二维码过期或未确认，重新运行脚本再扫")
         return None, None
     v = s.get("https://passport.jd.com/uc/qrCodeTicketValidation",
-              params={"t": ticket, "ReturnUrl": "https://union.jd.com/index", "callback": "jsonp"},
+              params={"t": ticket, "ReturnUrl": "https://www.jd.com/", "callback": "jsonp"},
               headers={"Referer": "https://passport.jd.com/uc/login?ltype=logout"},
               timeout=20)
     print("换取登录态响应：", v.status_code, v.text[:200])
