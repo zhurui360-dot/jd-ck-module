@@ -48,7 +48,9 @@ def print_qr(png_bytes):
     for _, ln in runs:
         scale = math.gcd(scale, ln)
     n = w // scale
-    print("请用京东 App 扫码登录（二维码约 2 分钟有效）：")
+    print("请用京东 App 扫码登录（二维码约 2 分钟有效）。日志点右上角 MD 切换可看图片版：")
+    import base64
+    print("![京东扫码登录](data:image/png;base64," + base64.b64encode(png_bytes).decode() + ")")
     # 四象限块：2x2 模块拼一个字符，抵消日志字体行高，扫码不变形
     def dark(x, y):
         if x < 0 or y < 0 or x >= n or y >= n:
