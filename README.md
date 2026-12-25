@@ -203,6 +203,23 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 通知格式：成功「✅ 京东 CK 已更新」、未变化「♻️ 京东 CK 未变化」、失败「❌ 京东 CK 上传失败」，正文分行显示账号、面板、参数、去重和时间。
 
+## 快递小哥 unionId 抓取（KDXG_UNIONID）
+
+unionId 在微信京东快递小哥小程序里，京东 App 里没有，所以要分两步：先在微信抓，再打开京东 App 对号写入。脚本抓的是 `qiwei-front.jdl.com` 的 `/jingxiaoge/lottery/signIn` 或 `/jingxiaoge/lottery/join` 请求体里的 `unionId`（`shareUnionId` 是分享人的，不取）。这个请求没有 pt_pin，脚本先把 unionId 缓存 30 分钟，接下来打开京东 App 抓到哪个账号，就写到哪个账号名下，面板变量 `KDXG_UNIONID`，格式 `pt_pin=unionId`，多账号用 `&` 合并成一条。
+
+单账号：
+1. 微信打开京东快递小哥，进抽奖页点一次签到。收到「📦 unionId 已抓到」通知就是抓到了。
+2. 30 分钟内打开京东 App，逛一下「我的」页面。收到「✅ 京东 CK 已更新」且正文有「📦 unionId：已抓到，已写 KDXG_UNIONID」，就是写好了。
+3. 面板里确认 `KDXG_UNIONID` 有值，再建定时任务跑 JDOOOK 的 `jd_kdxg.py`。
+
+多账号（重要，一个一个来，不要批量）：
+- 缓存里同时只能放一个 unionId，它会写给接下来打开京东 App 的那个账号。所以必须一个账号走完两步，再换下一个。
+1. 微信切到账号 A 对应的微信号，打开京东快递小哥抽奖页签到，收到「📦 unionId 已抓到」。
+2. 京东 App 切到账号 A，打开逛一下「我的」，确认通知里账号是 A、且有「已写 KDXG_UNIONID」。
+3. 微信切到账号 B 对应的微信号，重复签到抓取；京东 App 切到账号 B，打开确认写入。
+4. 面板 `KDXG_UNIONID` 最后应是 `A的pt_pin=unionIdA&B的pt_pin=unionIdB` 一条。
+- 注意：不要先把两个微信都签到完再开京东 App，缓存会被后一个覆盖，unionId 会写错账号。微信号和京东账号的对应关系自己记清，脚本分不出来。
+
 ## 网页 CK 浏览器脚本（WEBJD_COOKIE）
 
 `WEBJD_COOKIE` 只给网页签到中心用：www.jd.com 登录后的 Cookie，里面要有 thor；账号名用 pin，没有就用 _pst；多账号用 & 或换行；不认手机端 pt_key。thor 是 HttpOnly，MITM 模块抓不到，用油猴脚本读。
