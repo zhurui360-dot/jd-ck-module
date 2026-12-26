@@ -1,0 +1,102 @@
+#!/bin/sh
+# rpcd backend for luci-app-jd-ck
+. /usr/share/libubox/jshn.sh
+
+uci_get() { uci -q get "jd_ck.main.$1" || echo "$2"; }
+DATA_DIR=$(uci_get data_dir /etc/jd-ck)
+LOG=$(uci_get log_file /tmp/jd-ck.log)
+
+emit_ok() { json_init; json_add_boolean ok 1; [ -n "${1:-}" ] && json_add_string message "$1"; json_dump; }
+emit_err() { json_init; json_add_boolean ok 0; json_add_string error "$1"; json_dump; }
+
+case "$1" in
+	list)
+		json_init
+		json_add_object status; json_close_object
+		json_add_object get_log; json_close_object
+		json_add_object accounts; json_close_object
+		json_add_object check_update; json_close_object
+		json_add_object do_update; json_close_object
+		json_add_object service; json_add_string action ""; json_close_object
+		json_add_object save_settings
+		for k in panel panel_url app_key app_secret tg_token tg_chat \
+			pushplus_token pushplus_channel webhook_url listen_port; do
+			json_add_string "$k" ""
+		done
+		json_add_boolean enabled 0
+		json_close_object
+		json_dump
+		;;
+	call)
+		read -r input
+		case "$2" in
+			status)
+				pid=$(pidof jd-ck 2>/dev/null | awk '{print $1}')
+				json_init
+				json_add_boolean ok 1
+				if [ -n "$pid" ]; then json_add_boolean running 1; json_add_int pid "$pid";
+				else json_add_boolean running 0; json_add_int pid 0; fi
+				json_add_string version "$(cat /usr/share/jd-ck/VERSION 2>/dev/null || echo unknown)"
+				for k in panel panel_url app_key tg_chat pushplus_channel webhook_url listen_port; do
+					json_add_string "$k" "$(uci_get $k '')"
+				done
+				# Secrets are never echoed back; only whether set.
+				[ -n "$(uci_get app_secret '')" ] && json_add_boolean app_secret_set 1 || json_add_boolean app_secret_set 0
+				[ -n "$(uci_get tg_token '')" ] && json_add_boolean tg_token_set 1 || json_add_boolean tg_token_set 0
+				[ -n "$(uci_get pushplus_token '')" ] && json_add_boolean pushplus_token_set 1 || json_add_boolean pushplus_token_set 0
+				json_add_boolean enabled "$([ "$(uci_get enabled 0)" = 1 ] && echo 1 || echo 0)"
+				json_add_boolean ca_ready "$([ -f "$DATA_DIR/ca.crt" ] && echo 1 || echo 0)"
+				json_dump
+				;;
+			get_log)
+				content=""
+				[ -f "$LOG" ] && content=$(tail -n 200 "$LOG")
+				if [ -z "$content" ] && command -v logread >/dev/null 2>&1; then
+					content=$(logread 2>/dev/null | grep -i jd-ck | tail -n 200)
+				fi
+				json_init; json_add_boolean ok 1; json_add_string content "$content"; json_dump
+				;;
+			accounts)
+				json_init; json_add_boolean ok 1
+				if [ -f "$DATA_DIR/accounts.json" ]; then
+					json_add_string content "$(cat "$DATA_DIR/accounts.json")"
+				else
+					json_add_string content "[]"
+				fi
+				json_dump
+				;;
+			check_update)
+				out=$(/usr/bin/jd-ck-update.sh check 2>&1)
+				json_init; json_add_boolean ok 1; json_add_string content "$out"; json_dump
+				;;
+			do_update)
+				out=$(/usr/bin/jd-ck-update.sh update 2>&1) && emit_ok "$out" || emit_err "$out"
+				;;
+			service)
+				json_load "$input"; json_get_var action action
+				case "$action" in
+					start) uci set jd_ck.main.enabled=1; uci commit jd_ck; /etc/init.d/jd_ck enable; /etc/init.d/jd_ck start; emit_ok "已启动" ;;
+					stop) uci set jd_ck.main.enabled=0; uci commit jd_ck; /etc/init.d/jd_ck stop; emit_ok "已停止" ;;
+					restart) /etc/init.d/jd_ck restart; emit_ok "已重启" ;;
+					*) emit_err "未知操作" ;;
+				esac
+				;;
+			save_settings)
+				json_load "$input"
+				for k in panel panel_url app_key app_secret tg_token tg_chat \
+					pushplus_token pushplus_channel webhook_url listen_port enabled; do
+					json_get_var v "$k"
+					# Empty secret = keep existing.
+					case "$k" in
+						app_secret|tg_token|pushplus_token)
+							[ -n "$v" ] && uci set "jd_ck.main.$k=$v" ;;
+						*) uci set "jd_ck.main.$k=$v" ;;
+					esac
+				done
+				uci commit jd_ck
+				emit_ok "设置已保存，重启服务后生效"
+				;;
+			*) emit_err "未知方法" ;;
+		esac
+		;;
+esac

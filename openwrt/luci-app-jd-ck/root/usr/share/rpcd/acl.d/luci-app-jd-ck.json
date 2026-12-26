@@ -1,0 +1,1 @@
+{"luci-app-jd-ck":{"description":"Grant access to jd-ck management","read":{"ubus":{"luci.jd_ck":["status","get_log","accounts","check_update"]},"uci":["jd_ck"]},"write":{"ubus":{"luci.jd_ck":["service","save_settings","do_update"]},"uci":["jd_ck"]}}}
