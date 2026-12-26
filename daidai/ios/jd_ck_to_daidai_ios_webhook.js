@@ -41,6 +41,20 @@ if (typeof $prefs !== "undefined") {
   if (typeof PUSHPLUS_CHANNEL !== "undefined" && pv("jd_pushplus_channel")) PUSHPLUS_CHANNEL = pv("jd_pushplus_channel");
 }
 
+// Quantumult X：脚本 URL 后面 #key=value 传参，免 BoxJS
+if (typeof $environment !== "undefined" && $environment && $environment.variables) {
+  const ev = $environment.variables;
+  const gv = (...ks) => { for (const k of ks) { if (ev[k]) return String(ev[k]).trim(); } return ""; };
+  if (gv("panel_url","jd_panel_url","ql_url","jd_ql_url")) PANEL_URL = gv("panel_url","jd_panel_url","ql_url","jd_ql_url");
+  if (gv("app_key","jd_app_key","client_id","jd_client_id")) APP_KEY = gv("app_key","jd_app_key","client_id","jd_client_id");
+  if (gv("app_secret","jd_app_secret","client_secret","jd_client_secret")) APP_SECRET = gv("app_secret","jd_app_secret","client_secret","jd_client_secret");
+  if (typeof TG_TOKEN !== "undefined" && gv("tg_token","jd_tg_token")) TG_TOKEN = gv("tg_token","jd_tg_token");
+  if (typeof TG_CHAT !== "undefined" && gv("tg_chat","jd_tg_chat")) TG_CHAT = gv("tg_chat","jd_tg_chat");
+  if (typeof PUSHPLUS_TOKEN !== "undefined" && gv("pushplus_token","jd_pushplus_token")) PUSHPLUS_TOKEN = gv("pushplus_token","jd_pushplus_token");
+  if (typeof PUSHPLUS_CHANNEL !== "undefined" && gv("pushplus_channel","jd_pushplus_channel")) PUSHPLUS_CHANNEL = gv("pushplus_channel","jd_pushplus_channel");
+  if (typeof WEBHOOK_URL !== "undefined" && gv("webhook_url","jd_webhook_url")) WEBHOOK_URL = gv("webhook_url","jd_webhook_url");
+}
+
 const STORE_KEY = "jd_full_last_upload_v3";
 const COOLDOWN_MS = 6 * 60 * 60 * 1000;
 

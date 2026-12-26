@@ -193,11 +193,20 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 ## [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
-1. 配置 → 重写 → 右上角添加 → 类型选「规则资源」（不要选「重写规则」，那是手动写本地规则的），粘贴上面的订阅地址保存。资源标签随便填。
-2. 配置里开启「重写」和「MitM」：MitM 里生成 CA 证书并安装，再去 iOS「设置 → 通用 → 关于本机 → 证书信任设置」把 Quantumult X 证书的信任打开。解密主机名已写在订阅文件里（api.m.jd.com、qiwei-front.jdl.com），不用手动填。
-3. 面板配置写在 BoxJS（圈 X 版没有模块设置界面，BoxJS 是给圈 X 脚本存配置的工具）：圈 X 开着连接、重写和 MitM 时，用 Safari 打开 boxjs.com，在里面添加键，类型选字符串。第一次打开页面空白或提示没数据，一般是重写/MitM 没开，或没装 BoxJS 的重写订阅。呆呆填 `jd_panel_url`、`jd_app_key`、`jd_app_secret`；青龙填 `jd_ql_url`、`jd_client_id`、`jd_client_secret`。通知版再加对应键：TG 是 `jd_tg_token`/`jd_tg_chat`，PushPlus 是 `jd_pushplus_token`/`jd_pushplus_channel`（渠道默认 qq），Webhook 是 `jd_webhook_url`。密钥只存在手机本地，不要发给任何人。
-4. 开启圈 X 连接，打开京东 App 进「种豆得豆」页面逛一下（全参数要在种豆得豆里才能抓全），收到「✅ 京东 CK 已更新」通知后去面板确认 `JD_COOKIE` 更新时间。
-5. 以后脚本更新：在重写资源列表里对该资源点更新即可，BoxJS 里的配置不会丢。
+两种填配置的方法，选一种：
+
+方法一（免 BoxJS，推荐）：配置 → 重写 → 重写规则，手动添加一条本地规则，把 xxx 换成自己的面板信息（只存在手机本地，不要发给任何人）：
+
+```
+^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/ url script-request-body https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios.js#panel_url=http://你的面板IP:5700&app_key=xxx&app_secret=xxx
+hostname = api.m.jd.com, qiwei-front.jdl.com
+```
+
+通知版把脚本换成通知版脚本，`#` 后面再加 `&tg_token=xxx&tg_chat=xxx`（或 `&pushplus_token=xxx&pushplus_channel=qq`、`&webhook_url=xxx`）。青龙版脚本换成 qinglong 下的，参数名换 `ql_url`/`client_id`/`client_secret`。
+
+方法二（订阅 + BoxJS）：配置 → 重写 → 规则资源，粘贴上面的订阅地址保存（类型选「规则资源」，不要选「重写规则」）。面板配置写在 BoxJS（圈 X 版没有模块设置界面，BoxJS 是给圈 X 脚本存配置的工具）：先在规则资源里再添加 BoxJS 订阅 `https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf`，断开重连圈 X 后用 Safari 打开 http://boxjs.com 添加键，类型选字符串。呆呆填 `jd_panel_url`、`jd_app_key`、`jd_app_secret`；青龙填 `jd_ql_url`、`jd_client_id`、`jd_client_secret`。通知版再加对应键：TG 是 `jd_tg_token`/`jd_tg_chat`，PushPlus 是 `jd_pushplus_token`/`jd_pushplus_channel`（渠道默认 qq），Webhook 是 `jd_webhook_url`。
+
+两种方法都要：配置里开启「重写」和「MitM」，MitM 里生成 CA 证书并安装，再去 iOS「设置 → 通用 → 关于本机 → 证书信任设置」把 Quantumult X 证书的信任打开。开启圈 X 连接，打开京东 App 进「种豆得豆」页面逛一下（全参数要在种豆得豆里才能抓全），收到「✅ 京东 CK 已更新」通知后去面板确认 `JD_COOKIE` 更新时间。脚本更新不用管，规则里指向的是仓库最新版。
 
 ---
 
