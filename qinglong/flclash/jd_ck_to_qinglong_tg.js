@@ -284,6 +284,10 @@ function extractAll(headers, body, url) {
   if (!isPlainDevice(fields.d_brand)) fields.d_brand = "";
   if (!isPlainDevice(fields.d_model)) fields.d_model = "";
   if (!fields.d_model && ua) {
+    const im = ua.match(/\b(iPhone\d+,\d+|iPad\d+,\d+)\b/);
+    if (im) fields.d_model = im[1];
+  }
+  if (!fields.d_model && ua) {
     const seg = ua.split(";").map((s) => s.trim()).filter((s) =>
       isPlainDevice(s) && s.includes(" ") &&
       !/^(jdapp|android|iphone|ipad|M\/|appBuild)/i.test(s) && !/^[\d.]+$/.test(s));
