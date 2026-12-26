@@ -55,6 +55,34 @@ if (typeof $environment !== "undefined" && $environment && $environment.variable
   if (typeof WEBHOOK_URL !== "undefined" && gv("webhook_url","jd_webhook_url")) WEBHOOK_URL = gv("webhook_url","jd_webhook_url");
 }
 
+// 小火箭更新模块会覆盖 argument 里的面板信息：把填好的配置备份到持久存储，
+// 更新后 argument 变回占位符时自动恢复，不用重填
+try {
+  if (typeof $persistentStore !== "undefined") {
+    const cfgValid = PANEL_URL && !PANEL_URL.includes("你的面板") && APP_KEY && APP_KEY !== "xxx" && !APP_KEY.includes("在这里填") && APP_SECRET && APP_SECRET !== "xxx" && !APP_SECRET.includes("在这里填");
+    if (cfgValid) {
+      $persistentStore.write(JSON.stringify({
+        panel_url: PANEL_URL, app_key: APP_KEY, app_secret: APP_SECRET,
+        tg_token: typeof TG_TOKEN !== "undefined" ? TG_TOKEN : "",
+        tg_chat: typeof TG_CHAT !== "undefined" ? TG_CHAT : "",
+        pushplus_token: typeof PUSHPLUS_TOKEN !== "undefined" ? PUSHPLUS_TOKEN : "",
+        pushplus_channel: typeof PUSHPLUS_CHANNEL !== "undefined" ? PUSHPLUS_CHANNEL : "",
+        webhook_url: typeof WEBHOOK_URL !== "undefined" ? WEBHOOK_URL : "",
+      }), "jd_config_backup");
+    } else {
+      const saved = JSON.parse($persistentStore.read("jd_config_backup") || "{}");
+      if (saved.panel_url) PANEL_URL = saved.panel_url;
+      if (saved.app_key) APP_KEY = saved.app_key;
+      if (saved.app_secret) APP_SECRET = saved.app_secret;
+      if (typeof TG_TOKEN !== "undefined" && saved.tg_token) TG_TOKEN = saved.tg_token;
+      if (typeof TG_CHAT !== "undefined" && saved.tg_chat) TG_CHAT = saved.tg_chat;
+      if (typeof PUSHPLUS_TOKEN !== "undefined" && saved.pushplus_token) PUSHPLUS_TOKEN = saved.pushplus_token;
+      if (typeof PUSHPLUS_CHANNEL !== "undefined" && saved.pushplus_channel) PUSHPLUS_CHANNEL = saved.pushplus_channel;
+      if (typeof WEBHOOK_URL !== "undefined" && saved.webhook_url) WEBHOOK_URL = saved.webhook_url;
+    }
+  }
+} catch (e) {}
+
 const STORE_KEY = "jd_full_last_upload_v3";
 const COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
