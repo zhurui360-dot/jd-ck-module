@@ -193,7 +193,11 @@ PushPlus 微信 ClawBot 需先在 PushPlus 个人中心扫码绑定并主动发�
 
 ## [Quantumult X](https://apps.apple.com/us/app/id1443988620)
 
-配置 → 重写 → 引用资源，粘贴订阅地址导入 → 开启重写和 MitM，安装并信任 CA 证书 → 面板配置写在 BoxJS → 打开京东 App 测试。
+1. 配置 → 重写 → 右上角添加 → 类型选「规则资源」（不要选「重写规则」，那是手动写本地规则的），粘贴上面的订阅地址保存。资源标签随便填。报 `Invalid Line` 是拉到了旧缓存，地址后面加 `?v=2` 再添加。
+2. 配置里开启「重写」和「MitM」：MitM 里生成 CA 证书并安装，再去 iOS「设置 → 通用 → 关于本机 → 证书信任设置」把 Quantumult X 证书的信任打开。解密主机名已写在订阅文件里（api.m.jd.com、qiwei-front.jdl.com），不用手动填。
+3. 面板配置写在 BoxJS（圈 X 版没有模块设置界面）：打开 BoxJS 添加键，类型选字符串。呆呆填 `jd_panel_url`、`jd_app_key`、`jd_app_secret`；青龙填 `jd_ql_url`、`jd_client_id`、`jd_client_secret`。通知版再加对应键：TG 是 `jd_tg_token`/`jd_tg_chat`，PushPlus 是 `jd_pushplus_token`/`jd_pushplus_channel`（渠道默认 qq），Webhook 是 `jd_webhook_url`。密钥只存在手机本地，不要发给任何人。
+4. 开启圈 X 连接，打开京东 App 进「种豆得豆」页面逛一下（全参数要在种豆得豆里才能抓全），收到「✅ 京东 CK 已更新」通知后去面板确认 `JD_COOKIE` 更新时间。
+5. 以后脚本更新：在重写资源列表里对该资源点更新即可，BoxJS 里的配置不会丢。
 
 ---
 
