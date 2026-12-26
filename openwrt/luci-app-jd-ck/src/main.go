@@ -31,7 +31,7 @@ import (
 	"time"
 )
 
-const version = "0.0.001"
+const version = "0.0.002"
 
 var targetHosts = map[string]bool{
 	"api.m.jd.com":        true,

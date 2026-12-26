@@ -22,9 +22,12 @@ esac
 echo "arch=$ARCH bin=$BIN"
 
 fetch() { wget -qO "$2" "$MIRROR/$1" || curl -fsSL -o "$2" "$MIRROR/$1"; }
+b64d() { if command -v base64 >/dev/null 2>&1; then base64 -d "$1"; else openssl base64 -d -in "$1"; fi; }
 mkdir -p /usr/share/jd-ck /etc/jd-ck /www/luci-static/resources/view/jd_ck \
 	/usr/share/luci/menu.d /usr/share/rpcd/acl.d /www/cgi-bin
-fetch "bin/$BIN.gz.b64" /tmp/jd-ck.gz.b64 && base64 -d /tmp/jd-ck.gz.b64 | gunzip > /usr/bin/jd-ck && chmod +x /usr/bin/jd-ck && rm -f /tmp/jd-ck.gz.b64
+fetch "bin/$BIN.gz.b64" /tmp/jd-ck.gz.b64 && b64d /tmp/jd-ck.gz.b64 | gunzip > /usr/bin/jd-ck && rm -f /tmp/jd-ck.gz.b64
+[ -s /usr/bin/jd-ck ] || { echo "binary decode failed (0 bytes), abort"; exit 1; }
+chmod +x /usr/bin/jd-ck
 fetch "root/etc/init.d/jd_ck" /etc/init.d/jd_ck && chmod +x /etc/init.d/jd_ck
 fetch "root/usr/libexec/rpcd/luci.jd_ck" /usr/libexec/rpcd/luci.jd_ck && chmod +x /usr/libexec/rpcd/luci.jd_ck
 fetch "root/usr/bin/jd-ck-update.sh" /usr/bin/jd-ck-update.sh && chmod +x /usr/bin/jd-ck-update.sh

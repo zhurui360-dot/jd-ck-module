@@ -13,6 +13,7 @@ case "$ARCH" in
 	*) echo "unsupported arch: $ARCH"; exit 1 ;;
 esac
 fetch() { wget -qO "$2" "$MIRROR/$1" || curl -fsSL -o "$2" "$MIRROR/$1"; }
+b64d() { if command -v base64 >/dev/null 2>&1; then base64 -d "$1"; else openssl base64 -d -in "$1"; fi; }
 
 cmd="$1"
 if [ "$cmd" = "check" ]; then
@@ -26,7 +27,8 @@ fi
 # do update
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
-fetch "bin/$BIN.gz.b64" "$TMP/jd-ck.gz.b64" && base64 -d "$TMP/jd-ck.gz.b64" | gunzip > "$TMP/jd-ck"
+fetch "bin/$BIN.gz.b64" "$TMP/jd-ck.gz.b64" && b64d "$TMP/jd-ck.gz.b64" | gunzip > "$TMP/jd-ck"
+[ -s "$TMP/jd-ck" ] || { echo "binary decode failed (0 bytes), abort"; exit 1; }
 fetch "root/etc/init.d/jd_ck" "$TMP/jd_ck.init"
 fetch "root/usr/libexec/rpcd/luci.jd_ck" "$TMP/luci.jd_ck"
 fetch "root/usr/bin/jd-ck-update.sh" "$TMP/jd-ck-update.sh"
