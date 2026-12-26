@@ -1,1 +1,0 @@
-{"admin/services/jd_ck":{"action":{"path":"jd_ck/overview","type":"view"},"depends":{"acl":["luci-app-jd-ck"],"uci":{"jd_ck":true}},"order":61,"title":"京东 CK"}}
