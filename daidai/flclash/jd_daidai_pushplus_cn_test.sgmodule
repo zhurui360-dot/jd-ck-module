@@ -1,0 +1,10 @@
+#!name=京东CK·呆呆·PushPlus（中文参数测试）
+#!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel, notify via PushPlus.
+#!arguments=面板地址:,应用密钥ID:,应用密钥:,推送令牌:,推送渠道:qq
+#!arguments-desc=填写面板地址、密钥和 PushPlus token。pushplus_channel 选渠道：qq / wechat / clawbot / cp / mail / sms / webhook，默认 qq。只存本机。
+
+[Script]
+jd_full_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=15, script-path=https://gh-proxy.com/https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_ck_to_daidai_pushplus.js?v=2, argument=panel_url={{{面板地址}}}&app_key={{{应用密钥ID}}}&app_secret={{{应用密钥}}}&pushplus_token={{{推送令牌}}}&pushplus_channel={{{推送渠道}}}
+
+[MITM]
+hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com
