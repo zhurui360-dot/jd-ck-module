@@ -142,7 +142,7 @@ function bodyField(body, name) {
 // 设备信息必须是明文：密文（长串 base64/十六进制、无空格无字母组合）直接丢弃
 function isPlainDevice(s) {
   if (!s || s.length > 40) return false;
-  if (!/^[A-Za-z0-9][A-Za-z0-9 ._\-]*$/.test(s)) return false;
+  if (!/^[A-Za-z0-9][A-Za-z0-9 .,_\-]*$/.test(s)) return false;
   if (/^[A-Fa-f0-9]{24,}$/.test(s)) return false;
   if (/^[A-Za-z0-9+/=]{24,}$/.test(s) && !s.includes(" ")) return false;
   return /[A-Za-z]/.test(s);
@@ -243,8 +243,8 @@ function extractAll(headers, body, url) {
   if (!isPlainDevice(fields.d_model)) fields.d_model = "";
   if (!fields.d_model && ua) {
     const seg = ua.split(";").map((s) => s.trim()).filter((s) =>
-      isPlainDevice(s) && s.includes(" ") &&
-      !/^(jdapp|android|iphone|ipad|M\/|appBuild)/i.test(s) && !/^[\d.]+$/.test(s));
+      isPlainDevice(s) && (s.includes(" ") || /^(iphone|ipad)\d+,\d+$/i.test(s)) &&
+      !/^(jdapp|android|M\/|appBuild)/i.test(s) && !/^[\d.]+$/.test(s));
     if (seg.length) fields.d_model = seg[seg.length - 1];
   }
   if (!fields.d_brand) {
