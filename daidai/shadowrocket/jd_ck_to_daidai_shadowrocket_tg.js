@@ -98,8 +98,23 @@ function notify(title, body, push) {
   localNotify(title, body);
 }
 
+
+// 面板网络失败每 5 秒重试，最多重试 5 次（约 25 秒）；只重试面板接口，通知推送不重试
+function panelRetry(url, attemptFn) {
+  if (!url || url.indexOf("/api/v1/") < 0) return attemptFn();
+  let tries = 0;
+  const run = () => attemptFn().then((r) => {
+    if (r && r.status >= 500 && tries < 5) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
+    return r;
+  }, (e) => {
+    if (tries < 5) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
+    throw e;
+  });
+  return run();
+}
+
 function httpPost(url, headers, body) {
-  return new Promise((resolve, reject) => {
+  return panelRetry(url, () => new Promise((resolve, reject) => {
     if (typeof $task !== "undefined") {
       $task.fetch({ url, method: "POST", headers, body }).then(
         (resp) => resolve({ status: resp.statusCode, body: resp.body }),
@@ -113,13 +128,13 @@ function httpPost(url, headers, body) {
     } else {
       reject(new Error("不支持的运行环境"));
     }
-  });
+  }));
 }
 
 
 
 function httpReq(method, url, headers, body) {
-  return new Promise((resolve, reject) => {
+  return panelRetry(url, () => new Promise((resolve, reject) => {
     if (typeof $task !== "undefined") {
       $task.fetch({ url, method, headers, body }).then(
         (resp) => resolve({ status: resp.statusCode, body: resp.body }),
@@ -131,7 +146,7 @@ function httpReq(method, url, headers, body) {
         if (err) reject(err); else resolve({ status: resp.status, body: data });
       });
     } else reject(new Error("不支持的运行环境"));
-  });
+  }));
 }
 
 function canonicalPin(pin) {
