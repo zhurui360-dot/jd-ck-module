@@ -65,6 +65,7 @@ const PUSH_PENDING = [];
 const IS_IOS_CLIENT = (typeof $task !== "undefined") ||
   (typeof $environment !== "undefined" && $environment && /iOS|macOS|tvOS/i.test($environment.system || ""));
 let CURRENT_PIN = "";
+let LOCK_KEY = "";
 function localNotify(title, body) {
   console.log("[JD] " + title + " " + body);
   if (typeof $notification !== "undefined" && $notification.post) {
@@ -397,9 +398,9 @@ async function main() {
     // 同账号去重：pt_key 没变就不重复上传（UA 里的 ep 时间戳、经纬度
     // 每次都变，不能因此反复更新面板、生成多条 CK）
     const sameAccount = canonicalPin(last.pt_pin || "") === pin && last.pt_key === f.pt_key;
-    if ((last.value === value || sameAccount) && !(f.unionId && !(last.value || "").includes("unionId=")) && now - (last.time || 0) < COOLDOWN_MS) {
+    if ((last.value === value || sameAccount) && !(f.unionId && !(last.value || "").includes("unionId=")) && now - (last.time || 0) < COOLDOWN_MS && (last.full || missing.length)) {
       if (now - (last.notifyTime || 0) > 10 * 60 * 1000) {
-        storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now }));
+        storeWrite(storeKey, JSON.stringify({ value: last.value || value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: last.time, notifyTime: now, full: last.full }));
         notify("♻️ 京东 CK 未变化", "👤 账号：" + pin + "\n💡 说明：pt_key 与上次相同，未重复上传" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") : "") + "\n🕐 时间：" + nowText());
       }
       return;
@@ -411,6 +412,7 @@ async function main() {
   const lockKey = "jd_full_upload_lock_" + pin;
   const lockAt = Number(storeRead(lockKey) || 0);
   if (now - lockAt < 20 * 1000) return;
+  LOCK_KEY = lockKey;
   storeWrite(lockKey, String(now));
 
   const remarks = pin;
@@ -501,7 +503,7 @@ async function main() {
     } catch (e) {}
   }
 
-  storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now, pushTime: now }));
+  storeWrite(storeKey, JSON.stringify({ value: value, pt_pin: f.pt_pin, pt_key: f.pt_key, time: now, notifyTime: now, pushTime: now, full: !missing.length }));
   notify("✅ 京东 CK 已更新", "👤 账号：" + remarks + "\n📦 面板：呆呆 · JD_COOKIE" + (missing.length ? "\n🧩 参数：缺 " + missing.join("/") + "，JDOOOK 可能跳过" : "\n🧩 参数：全参数齐全") + (handled ? "\n🔁 去重：已清理，只保留一条" : "\n🔁 去重：未确认，请看面板是否仍有重复") + "\n🕐 时间：" + nowText());
 }
 
@@ -510,6 +512,7 @@ main()
     notify("❌ 京东 CK 上传失败", "👤 账号：" + (CURRENT_PIN || "未知账号") + "\n⚠️ 原因：" + String(e && e.message ? e.message : e) + "\n🕐 时间：" + nowText());
   })
   .finally(async () => {
+    if (LOCK_KEY) { try { storeWrite(LOCK_KEY, "0"); } catch (e) {} }
     try { await Promise.all(PUSH_PENDING); } catch (e) {}
     $done({});
   });
