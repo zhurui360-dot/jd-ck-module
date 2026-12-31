@@ -114,14 +114,20 @@ function notify(title, body, push) {
 
 
 // 面板网络失败每 5 秒重试，最多重试 20 次（约 100 秒）；只重试面板接口，通知推送不重试
+let PANEL_FAIL_NOTIFIED = false;
 function panelRetry(url, attemptFn) {
   if (!url || url.indexOf("/api/v1/") < 0) return attemptFn();
   let tries = 0;
+  const firstFail = (reason) => {
+    if (PANEL_FAIL_NOTIFIED) return;
+    PANEL_FAIL_NOTIFIED = true;
+    notify("❌ 京东 CK 上传失败", "👤 账号：" + (CURRENT_PIN || "未知账号") + "\n⚠️ 原因：" + reason + "\n💡 说明：后台每 5 秒重试一次，最多 20 次\n🕐 时间：" + nowText());
+  };
   const run = () => attemptFn().then((r) => {
-    if (r && r.status >= 500 && tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
+    if (r && r.status >= 500 && tries < 20) { firstFail("面板返回 " + r.status); tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
     return r;
   }, (e) => {
-    if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
+    if (tries < 20) { firstFail(String(e && e.message ? e.message : e)); tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
     throw e;
   });
   return run();
