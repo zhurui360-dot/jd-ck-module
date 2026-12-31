@@ -99,15 +99,15 @@ function notify(title, body, push) {
 }
 
 
-// 面板网络失败每 5 秒重试，最多重试 5 次（约 25 秒）；只重试面板接口，通知推送不重试
+// 面板网络失败每 5 秒重试，最多重试 20 次（约 100 秒）；只重试面板接口，通知推送不重试
 function panelRetry(url, attemptFn) {
   if (!url || url.indexOf("/api/v1/") < 0) return attemptFn();
   let tries = 0;
   const run = () => attemptFn().then((r) => {
-    if (r && r.status >= 500 && tries < 5) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
+    if (r && r.status >= 500 && tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
     return r;
   }, (e) => {
-    if (tries < 5) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
+    if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(run); }
     throw e;
   });
   return run();
