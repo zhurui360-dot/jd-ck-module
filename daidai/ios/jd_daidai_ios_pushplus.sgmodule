@@ -1,5 +1,5 @@
 #!name=京东CK·呆呆·iOSPushPlus
-#!desc=Capture JD full parameters from api.m.jd.com, upload to 呆呆 panel, notify via PushPlus. For Surge/Loon.
+#!desc=抓取京东全参数，上传呆呆面板，PushPlus通知。
 #!arguments=panel_url:,app_key:,app_secret:pushplus_token:,pushplus_channel:qq
 #!arguments-desc=填写面板地址、密钥和 PushPlus token。pushplus_channel 选渠道：qq / wechat / clawbot / cp / mail / sms / webhook，默认 qq。只存本机。
 

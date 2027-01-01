@@ -1,5 +1,5 @@
 #!name=京东CK·呆呆·TG
-#!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel, notify via Telegram.
+#!desc=抓取京东全参数，上传呆呆面板，Telegram通知。
 #!arguments=panel_url:,app_key:,app_secret:,tg_token:,tg_chat:
 #!arguments-desc=填写面板地址、密钥和 Telegram tg_token / tg_chat。只存本机。
 

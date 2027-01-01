@@ -1,5 +1,5 @@
 #!name=京东CK·呆呆·Webhook
-#!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel, notify via Webhook.
+#!desc=抓取京东全参数，上传呆呆面板，Webhook通知。
 #!arguments=panel_url:,app_key:,app_secret:,webhook_url:
 #!arguments-desc=填写面板地址、密钥和 webhook_url（链接里的 & 写成 %26）。只存本机。
 

@@ -1,5 +1,5 @@
 #!name=京东CK·呆呆·iOS
-#!desc=Capture JD full parameters from api.m.jd.com, upload to Daidai panel. For Shadowrocket/Surge/Loon, local notification only.
+#!desc=抓取京东全参数，上传呆呆面板，本地通知。
 #!arguments=panel_url:,app_key:,app_secret:
 #!arguments-desc=填写面板地址和密钥。只存本机。
 

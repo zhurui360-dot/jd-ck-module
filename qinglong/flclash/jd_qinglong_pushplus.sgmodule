@@ -1,5 +1,5 @@
 #!name=京东CK·青龙·PushPlus
-#!desc=Capture JD full parameters from api.m.jd.com, upload to Qinglong panel, notify via PushPlus.
+#!desc=抓取京东全参数，上传青龙面板，PushPlus通知。
 #!arguments=ql_url:,client_id:,client_secret:,pushplus_token:,pushplus_channel:qq
 #!arguments-desc=填写面板地址、密钥和 PushPlus token。pushplus_channel 选渠道：qq / wechat / clawbot / cp / mail / sms / webhook，默认 qq。只存本机。
 
