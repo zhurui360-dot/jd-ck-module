@@ -1,10 +1,10 @@
-#!name=京东CK·呆呆·苹果·PushPlus
+#!name=京东CK·呆呆·iOSPushPlus
 #!desc=抓取京东全参数，上传呆呆面板，PushPlus通知。
 #!arguments=panel_url:,app_key:,app_secret:pushplus_token:,pushplus_channel:qq
 #!arguments-desc=填写面板地址、密钥和 PushPlus 令牌 pushplus_token。pushplus_channel 选渠道（填英文代码）：qq=QQ、wechat=微信、clawbot=微信机器人、cp=企业微信、mail=邮箱、sms=短信、webhook=网络回调，默认 qq。只存本机。
 
 [Script]
-京东全参数上传 = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=180, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_pushplus.js?v=2, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&pushplus_token={{{pushplus_token}}}&pushplus_channel={{{pushplus_channel}}}
+jd_full_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=180, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_pushplus.js?v=2, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&pushplus_token={{{pushplus_token}}}&pushplus_channel={{{pushplus_channel}}}
 
 [MITM]
 hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com

@@ -1,10 +1,10 @@
-#!name=京东CK·呆呆·网络回调
-#!desc=抓取京东全参数，上传呆呆面板，网络回调通知。
+#!name=京东CK·呆呆·Webhook
+#!desc=抓取京东全参数，上传呆呆面板，Webhook通知。
 #!arguments=panel_url:,app_key:,app_secret:,webhook_url:
 #!arguments-desc=填写面板地址、密钥和回调地址 webhook_url（链接里的 & 写成 %26）。只存本机。
 
 [Script]
-京东全参数上传 = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=180, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_ck_to_daidai_webhook.js?v=2, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&webhook_url={{{webhook_url}}}
+jd_full_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=180, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/flclash/jd_ck_to_daidai_webhook.js?v=2, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&webhook_url={{{webhook_url}}}
 
 [MITM]
 hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com

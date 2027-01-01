@@ -1,10 +1,10 @@
-#!name=京东CK·呆呆·苹果·电报
-#!desc=抓取京东全参数，上传呆呆面板，电报通知。
+#!name=京东CK·呆呆·iOSTG
+#!desc=抓取京东全参数，上传呆呆面板，Telegram通知。
 #!arguments=panel_url:,app_key:,app_secret:tg_token:,tg_chat:
 #!arguments-desc=填写面板地址、密钥和 电报机器人令牌 tg_token 和会话编号 tg_chat。只存本机。
 
 [Script]
-京东全参数上传 = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=180, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_tg.js?v=2, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&tg_token={{{tg_token}}}&tg_chat={{{tg_chat}}}
+jd_full_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=180, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/daidai/ios/jd_ck_to_daidai_ios_tg.js?v=2, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&tg_token={{{tg_token}}}&tg_chat={{{tg_chat}}}
 
 [MITM]
 hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com
