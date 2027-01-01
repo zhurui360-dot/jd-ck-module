@@ -83,38 +83,29 @@ function nowText() {
 function notify(title, body, push) {
   if (push !== false && PUSHPLUS_TOKEN) {
     const channel = (PUSHPLUS_CHANNEL || "qq").trim().toLowerCase();
-    PUSH_PENDING.push(httpPost(
-      "https://www.pushplus.plus/send",
-      { "Content-Type": "application/json" },
-      JSON.stringify({
-        token: PUSHPLUS_TOKEN.trim(),
-        title: title,
-        content: body,
-        template: "txt",
-        channel: channel,
-      })
-    ).then((resp) => {
-      // PushPlus 失败时也返回 HTTP 200，真正的成败在 body 的 code 里，
-      // 不检查就会像之前一样收不到通知还不知道原因。
+    const payload = JSON.stringify({ token: PUSHPLUS_TOKEN.trim(), title: title, content: body, template: "txt", channel: channel });
+    let tries = 0;
+    const attempt = () => httpPost("https://www.pushplus.plus/send", { "Content-Type": "application/json" }, payload).then((resp) => {
       let parsed = null;
       try { parsed = JSON.parse(resp.body); } catch (e) {}
-      if (!parsed || parsed.code !== 200) {
-        const detail = parsed
-          ? "code=" + parsed.code + " " + (parsed.msg || "")
-          : "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100);
-        localNotify("PushPlus 推送失败", detail + "（渠道 " + channel + "）");
-      } else {
-        console.log("[JD] PushPlus 已受理，渠道 " + channel);
+      if (parsed && parsed.code === 200) {
+      console.log("[JD] PushPlus 已受理，渠道 " + channel);
+      return;
       }
-    }).catch((e) => {
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+        const detail = parsed ? "code=" + parsed.code + " " + (parsed.msg || "") : "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100);
+        localNotify("PushPlus 推送失败", detail + "（渠道 " + channel + "）");
+    }, (e) => {
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
       localNotify("PushPlus 推送失败", String(e && e.message ? e.message : e));
-    }));
+    });
+    PUSH_PENDING.push(attempt());
   }
   localNotify(title, body);
 }
 
 
-// 面板网络失败每 5 秒重试，最多重试 20 次（约 100 秒）；只重试面板接口，通知推送不重试
+// 面板网络失败每 5 秒重试，最多重试 20 次（约 100 秒）
 let PANEL_FAIL_NOTIFIED = false;
 function panelRetry(url, attemptFn) {
   if (!url || url.indexOf("/api/v1/") < 0) return attemptFn();

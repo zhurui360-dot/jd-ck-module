@@ -82,25 +82,25 @@ function nowText() {
 }
 function notify(title, body, push) {
   if (push !== false && TG_TOKEN && TG_CHAT) {
-    PUSH_PENDING.push(httpPost(
-      "https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage",
-      { "Content-Type": "application/json" },
-      JSON.stringify({ chat_id: TG_CHAT, text: title + "\n" + body })
-    ).then((resp) => {
+    const payload = JSON.stringify({ chat_id: TG_CHAT, text: title + "\n" + body });
+    let tries = 0;
+    const attempt = () => httpPost("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", { "Content-Type": "application/json" }, payload).then((resp) => {
       let parsed = null;
       try { parsed = JSON.parse(resp.body); } catch (e) {}
-      if (!parsed || !parsed.ok) {
-        localNotify("TG 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
-      }
-    }).catch((e) => {
+      if (parsed && parsed.ok) return;
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      localNotify("TG 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
+    }, (e) => {
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
       localNotify("TG 推送失败", String(e && e.message ? e.message : e));
-    }));
+    });
+    PUSH_PENDING.push(attempt());
   }
   localNotify(title, body);
 }
 
 
-// 面板网络失败每 5 秒重试，最多重试 20 次（约 100 秒）；只重试面板接口，通知推送不重试
+// 面板网络失败每 5 秒重试，最多重试 20 次（约 100 秒）
 let PANEL_FAIL_NOTIFIED = false;
 function panelRetry(url, attemptFn) {
   if (!url || url.indexOf("/api/v1/") < 0) return attemptFn();

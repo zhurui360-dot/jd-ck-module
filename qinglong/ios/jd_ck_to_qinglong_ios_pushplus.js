@@ -83,18 +83,21 @@ function nowText() {
 }
 function notify(title, body, push) {
   if (push !== false && PUSHPLUS_TOKEN) {
-    PUSH_PENDING.push(httpPost(
-      "https://www.pushplus.plus/send",
-      { "Content-Type": "application/json" },
-      JSON.stringify({ token: PUSHPLUS_TOKEN.trim(), title: title, content: body,
-        template: "txt", channel: (PUSHPLUS_CHANNEL || "qq").trim().toLowerCase() })
-    ).then((resp) => {
+    const payload = JSON.stringify({ token: PUSHPLUS_TOKEN.trim(), title: title, content: body, template: "txt", channel: (PUSHPLUS_CHANNEL || "qq").trim().toLowerCase() });
+    let tries = 0;
+    const attempt = () => httpPost("https://www.pushplus.plus/send", { "Content-Type": "application/json" }, payload).then((resp) => {
       let parsed = null;
       try { parsed = JSON.parse(resp.body); } catch (e) {}
-      if (!parsed || parsed.code !== 200) {
-        localNotify("PushPlus 推送失败", parsed ? "code=" + parsed.code + " " + (parsed.msg || "") : "HTTP " + resp.status);
+      if (parsed && parsed.code === 200) {
+      return;
       }
-    }).catch((e) => localNotify("PushPlus 推送失败", String(e && e.message ? e.message : e))));
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+        localNotify("PushPlus 推送失败", parsed ? "code=" + parsed.code + " " + (parsed.msg || "") : "HTTP " + resp.status);
+    }, (e) => {
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      localNotify("PushPlus 推送失败", String(e && e.message ? e.message : e));
+    });
+    PUSH_PENDING.push(attempt());
   }
   localNotify(title, body);
 }

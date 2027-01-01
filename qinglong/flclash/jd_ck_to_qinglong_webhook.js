@@ -79,18 +79,18 @@ function nowText() {
 }
 function notify(title, body, push) {
   if (push !== false && WEBHOOK_URL) {
-    PUSH_PENDING.push(httpPost(
-      WEBHOOK_URL,
-      { "Content-Type": "application/json" },
-      JSON.stringify({ title: title, content: body, text: title + "\n" + body })
-    ).then((resp) => {
+    const payload = JSON.stringify({ title: title, content: body, text: title + "\n" + body });
+    let tries = 0;
+    const attempt = () => httpPost(WEBHOOK_URL, { "Content-Type": "application/json" }, payload).then((resp) => {
       console.log("[京东] 回调通知状态码 " + resp.status);
-      if (resp.status < 200 || resp.status >= 300) {
-        localNotify("Webhook 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
-      }
-    }).catch((e) => {
+      if (resp.status >= 200 && resp.status < 300) return;
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      localNotify("Webhook 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
+    }, (e) => {
+      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
       localNotify("Webhook 推送失败", String(e && e.message ? e.message : e));
-    }));
+    });
+    PUSH_PENDING.push(attempt());
   }
   localNotify(title, body);
 }
