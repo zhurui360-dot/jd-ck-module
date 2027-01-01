@@ -1,0 +1,10 @@
+#!name=什么值得买CK·呆呆·Webhook
+#!desc=抓取什么值得买APP的Cookie，上传呆呆面板，Webhook通知。
+#!arguments=panel_url:,app_key:,app_secret:,webhook_url:
+#!arguments-desc=填写面板地址、密钥和回调地址 webhook_url（链接里的 & 写成 %26）。只存本机。
+
+[Script]
+smzdm_ck_upload = type=http-request, pattern=^https://user-api\.smzdm\.com/, requires-body=false, timeout=180, script-path=https://raw.githubusercontent.com/zhurui360-dot/jd-ck-module/main/smzdm/smzdm_ck_to_daidai_webhook.js, argument=panel_url={{{panel_url}}}&app_key={{{app_key}}}&app_secret={{{app_secret}}}&webhook_url={{{webhook_url}}}
+
+[MITM]
+hostname = %APPEND% user-api.smzdm.com
