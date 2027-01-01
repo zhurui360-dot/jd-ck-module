@@ -1,6 +1,6 @@
 // 联通 APP CK 抓取并上传呆呆面板
-// 从联通 APP 请求 Cookie 里取 token_online（有 appId 一并取），
-// 拼成 token#appId 写入面板 chinaUnicomCookie 环境变量，Webhook 通知。
+// 从联通 APP 请求体（如 onLine.htm 的 form 参数）取 token_online/appId，
+// Cookie 兜底，拼成 token#appId 写入面板 chinaUnicomCookie，Webhook 通知。
 // 适用于 FlClash / Surge / Shadowrocket / Loon / Quantumult X 请求拦截脚本。
 
 let PANEL_URL = "https://你的面板域名或IP:5700";
@@ -104,12 +104,28 @@ function cookieField(cookie, name) {
   const m = String(cookie || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;\\s]+)"));
   return m ? m[1].replace(/[,;]+$/, "") : "";
 }
+function safeDecode(s) {
+  try { return decodeURIComponent(String(s).replace(/\+/g, " ")).trim(); }
+  catch (e) { return String(s).trim(); }
+}
+// 请求体/URL 里取参数：支持 form（a=b&c=d）和 JSON（"a":"b"）
+function bodyField(text, name) {
+  const s = String(text || "");
+  let m = s.match(new RegExp("(?:^|[&?\\s])" + name + "=([^&\\s\"']+)"));
+  if (m) return safeDecode(m[1]).replace(/[,;]+$/, "");
+  m = s.match(new RegExp("\"" + name + "\"\\s*:\\s*\"([^\"]+)\""));
+  if (m) return safeDecode(m[1]);
+  return "";
+}
 
 async function main() {
   const headers = $request.headers || {};
   const cookie = headerGet(headers, "Cookie");
-  const token = cookieField(cookie, "token_online");
-  const appId = cookieField(cookie, "appId");
+  const body = typeof $request.body === "string" ? $request.body : "";
+  const url = $request.url || "";
+  // token_online/appId 主要在 onLine.htm 请求体 form 里，Cookie/URL 兜底
+  const token = bodyField(body, "token_online") || cookieField(cookie, "token_online") || bodyField(url, "token_online");
+  const appId = bodyField(body, "appId") || cookieField(cookie, "appId") || bodyField(url, "appId");
   if (!token || token.length < 10) return;
   const value = appId ? token + "#" + appId : token;
 
