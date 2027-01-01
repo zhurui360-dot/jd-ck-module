@@ -91,10 +91,10 @@ function notify(title, body, push) {
       if (parsed && parsed.code === 200) {
       return;
       }
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
         localNotify("PushPlus 推送失败", parsed ? "code=" + parsed.code + " " + (parsed.msg || "") : "HTTP " + resp.status);
     }, (e) => {
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
       localNotify("PushPlus 推送失败", String(e && e.message ? e.message : e));
     });
     PUSH_PENDING.push(attempt());

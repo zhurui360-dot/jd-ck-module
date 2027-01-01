@@ -84,10 +84,10 @@ function notify(title, body, push) {
     const attempt = () => httpPost(WEBHOOK_URL, { "Content-Type": "application/json" }, payload).then((resp) => {
       console.log("[京东] 回调通知状态码 " + resp.status);
       if (resp.status >= 200 && resp.status < 300) return;
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
       localNotify("Webhook 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
     }, (e) => {
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
       localNotify("Webhook 推送失败", String(e && e.message ? e.message : e));
     });
     PUSH_PENDING.push(attempt());

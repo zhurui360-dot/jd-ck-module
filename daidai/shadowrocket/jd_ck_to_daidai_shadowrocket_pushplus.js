@@ -92,11 +92,11 @@ function notify(title, body, push) {
       console.log("[JD] PushPlus 已受理，渠道 " + channel);
       return;
       }
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
         const detail = parsed ? "code=" + parsed.code + " " + (parsed.msg || "") : "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100);
         localNotify("PushPlus 推送失败", detail + "（渠道 " + channel + "）");
     }, (e) => {
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
       localNotify("PushPlus 推送失败", String(e && e.message ? e.message : e));
     });
     PUSH_PENDING.push(attempt());

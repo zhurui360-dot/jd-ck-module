@@ -89,10 +89,10 @@ function notify(title, body, push) {
       let parsed = null;
       try { parsed = JSON.parse(resp.body); } catch (e) {}
       if (parsed && parsed.ok) return;
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
       localNotify("TG 推送失败", "HTTP " + resp.status + " " + String(resp.body || "").slice(0, 100));
     }, (e) => {
-      if (tries < 20) { tries++; return new Promise((res) => setTimeout(res, 5000)).then(attempt); }
+      if (tries < 50) { tries++; return new Promise((res) => setTimeout(res, 2000)).then(attempt); }
       localNotify("TG 推送失败", String(e && e.message ? e.message : e));
     });
     PUSH_PENDING.push(attempt());
