@@ -1,5 +1,5 @@
 // 京东全参数抓取并上传呆呆面板（适配 JDOOOK 脚本库）
-// 适用于 FlClash / Surge / Shadowrocket / Loon / Quantumult X 的 http-request 脚本
+// 适用于 FlClash / Surge / Shadowrocket / Loon / Quantumult X 的 请求拦截脚本
 // JDOOOK 需要的不只是 pt_key/pt_pin，还要 UA、uuid、eid_token 等设备指纹，
 // 本脚本从 api.m.jd.com 原生请求里把这些字段一起提取，拼成 JDOOOK 认的格式
 // 写入面板 JD_COOKIE 环境变量。
@@ -53,7 +53,7 @@ function storeWrite(key, value) {
 }
 
 const PUSH_PENDING = [];
-// 只有 FlClash 需要 TG/PushPlus 推送通知；iOS 客户端（小火箭/Surge/Loon/QX）不推送，只保留本地通知
+// 只有 FlClash 需要 电报/PushPlus 推送通知；苹果客户端（小火箭/Surge/Loon/QX）不推送，只保留本地通知
 const IS_IOS_CLIENT = (typeof $task !== "undefined") ||
   (typeof $environment !== "undefined" && $environment && /iOS|macOS|tvOS/i.test($environment.system || ""));
 let CURRENT_PIN = "";
@@ -65,7 +65,7 @@ function nowText() {
   return p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
 }
 function notify(title, body, push) {
-  console.log("[JD] " + title + " " + body);
+  console.log("[京东] " + title + " " + body);
   if (typeof $notification !== "undefined" && $notification.post) {
     $notification.post(title, "", body);
   } else if (typeof $notify !== "undefined") {
@@ -177,10 +177,10 @@ function extractAll(headers, body, url) {
   const mPin = cookie.match(/pt_pin=([^;\s]+)/);
   if (!mKey || !mPin || mKey[1].length < 10 || mKey[1] === "app_open") return null;
 
-  // UA 整段保留，ep 就在里面，不要裁剪（JDOOOK README 要求）
+  // UA 整段保留，ep 就在里面，不要裁剪（JDOOOK 说明文档要求）
   const ua = headerGet(headers, "User-Agent");
-  // 只认京东 App 的请求：微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，
-  // 它的 pt_key 不是 App 登录态，上传会覆盖面板里有效的 App CK
+  // 只认京东应用 的请求：微信小程序/H5 的 UA 是 Mozilla...MicroMessenger，
+  // 它的 pt_key 不是 应用登录态，上传会覆盖面板里有效的应用 CK
   if (!ua.startsWith("jdapp;")) return null;
   const fields = {
     pt_key: mKey[1].replace(/[,;]+$/, ""),
@@ -213,7 +213,7 @@ function extractAll(headers, body, url) {
     const m = hay.match(/(?:lat|latitude)["'=:\s]+(-?\d+\.\d+)/i);
     fields.lat = m ? m[1] : "";
   }
-  // eid/wg token 兜底：从请求体/URL 里按格式直接匹配
+  // eid/wg 令牌 兜底：从请求体/URL 里按格式直接匹配
   if (!/^jdd/.test(fields["x-api-eid-token"] || "")) {
     const m = hay.match(/\b(jdd\d{2}[A-Za-z0-9_\-]{90,390})\b/);
     if (m && !m[1].startsWith("jdd01")) fields["x-api-eid-token"] = m[1];
@@ -240,7 +240,7 @@ function extractAll(headers, body, url) {
       } catch (e) {}
     }
   }
-  // d_brand/d_model 只要明文，密文丢弃后尝试从 UA / partner 补
+  // d_brand/d_model 只要明文，密文丢弃后尝试从 UA / 合作方字段补
   if (!isPlainDevice(fields.d_brand)) fields.d_brand = "";
   if (!isPlainDevice(fields.d_model)) fields.d_model = "";
   if (!fields.d_model && ua) {
@@ -277,7 +277,7 @@ async function main() {
   let f = extractAll(headers, body, $request.url || "");
   if (!f) {
     // 京东小哥小程序后端 qiwei-front.jdl.com 的 signIn/join 请求没 pt_pin，
-    // 只抓 unionId 缓存，30 分钟内打开京东 App 时合并写 KDXG_UNIONID
+    // 只抓 unionId 缓存，30 分钟内打开京东应用 时合并写 KDXG_UNIONID
     let hay = body + "&" + ($request.url || "");
     try { hay = decodeURIComponent(hay); } catch (e) {}
     const m = hay.match(/(?:^|[^A-Za-z])unionId\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_\-]{10,64})/);
@@ -286,7 +286,7 @@ async function main() {
       try { prev = JSON.parse(storeRead("jd_pending_unionid") || "{}"); } catch (e) {}
       if (prev.value !== m[1]) {
         storeWrite("jd_pending_unionid", JSON.stringify({ value: m[1], time: Date.now() }));
-        notify("📦 unionId 已抓到", "💡 说明：已缓存，请在 30 分钟内打开京东 App，自动写入 KDXG_UNIONID\n🕐 时间：" + nowText());
+        notify("📦 京东小哥标识已抓到", "💡 说明：已缓存，请在 30 分钟内打开京东应用，自动写入 KDXG_UNIONID\n🕐 时间：" + nowText());
       }
     }
     return;
@@ -320,7 +320,7 @@ async function main() {
     const nowCfg = Date.now();
     if (nowCfg - Number(storeRead("jd_full_last_cfg_notify") || 0) > 10 * 60 * 1000) {
       storeWrite("jd_full_last_cfg_notify", String(nowCfg));
-      notify("⚙️ 京东 CK 未配置", "请先在模块设置里填 ql_url / client_id / client_secret");
+      notify("⚙️ 京东 CK 未配置", "请先在模块设置里填面板地址 ql_url、应用编号 client_id、应用密钥 client_secret");
     }
     return;
   }

@@ -1,10 +1,10 @@
-#!name=京东CK·青龙·PushPlus（本地JS）
-#!desc=抓取京东全参数，上传青龙面板，PushPlus通知。 JS本地导入，不远程下载。
+#!name=京东CK·青龙·PushPlus（本地脚本）
+#!desc=抓取京东全参数，上传青龙面板，PushPlus通知。 脚本本地导入，不远程下载。
 #!arguments=ql_url:,client_id:,client_secret:,pushplus_token:,pushplus_channel:qq
-#!arguments-desc=填写面板地址、密钥和 PushPlus token。pushplus_channel 选渠道：qq / wechat / clawbot / cp / mail / sms / webhook，默认 qq。只存本机。
+#!arguments-desc=填写面板地址、密钥和 PushPlus 令牌 pushplus_token。pushplus_channel 选渠道（填英文代码）：qq=QQ、wechat=微信、clawbot=微信机器人、cp=企业微信、mail=邮箱、sms=短信、webhook=网络回调，默认 qq。只存本机。
 
 [Script]
-jd_full_upload = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=15, script-path=jd_ck_to_qinglong_pushplus.js, argument=ql_url={{{ql_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}&pushplus_token={{{pushplus_token}}}&pushplus_channel={{{pushplus_channel}}}
+京东全参数上传 = type=http-request, pattern=^https://(api\.m\.jd\.com|qiwei-front\.jdl\.com)/, requires-body=true, max-size=1048576, timeout=15, script-path=jd_ck_to_qinglong_pushplus.js, argument=ql_url={{{ql_url}}}&client_id={{{client_id}}}&client_secret={{{client_secret}}}&pushplus_token={{{pushplus_token}}}&pushplus_channel={{{pushplus_channel}}}
 
 [MITM]
 hostname = %APPEND% api.m.jd.com, qiwei-front.jdl.com
